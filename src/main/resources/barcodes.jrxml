@@ -21,9 +21,8 @@
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
 				</reportElement>
-				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" moduleWidth="2.0" textPosition="bottom" verticalQuietZone="0.0">
+				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" textPosition="bottom" verticalQuietZone="0.0">
 					<jr:codeExpression><![CDATA[$P{serial}]]></jr:codeExpression>
-					<jr:patternExpression><![CDATA[$P{serial}]]></jr:patternExpression>
 				</jr:Code128>
 			</componentElement>
 		</band>
