@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.11.0.final using JasperReports Library version 6.11.0-0c4056ccaa4d25a5a8c45672d2f764ea3498bebb  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PrintAuditReport" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="fa2414da-a465-4e40-8663-3a332271dff3">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="70"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<style name="RIGHT_HEAD_FIELD_BORDERS">
+		<box>
+			<topPen lineWidth="1.0"/>
+			<leftPen lineWidth="1.0"/>
+			<bottomPen lineWidth="1.0"/>
+			<rightPen lineWidth="1.0"/>
+		</box>
+	</style>
+	<style name="HEAD_FIELD_BORDERS">
+		<box>
+			<topPen lineWidth="1.0"/>
+			<leftPen lineWidth="1.0"/>
+			<bottomPen lineWidth="1.0"/>
+		</box>
+	</style>
+	<style name="RIGHT_FIELD_BORDERS">
+		<box>
+			<leftPen lineWidth="1.0"/>
+			<bottomPen lineWidth="1.0"/>
+			<rightPen lineWidth="1.0"/>
+		</box>
+	</style>
+	<style name="FIELD_BORDERS">
+		<box>
+			<leftPen lineWidth="1.0"/>
+			<bottomPen lineWidth="1.0"/>
+		</box>
+	</style>
+	<parameter name="P_PrintedBy" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="reportDateInterval" class="java.lang.String"/>
+	<parameter name="reportDepartment" class="java.lang.String"/>
+	<parameter name="reportEmployee" class="java.lang.String"/>
+	<parameter name="SITE_NAME" class="java.lang.String"/>
+	<field name="regionName" class="java.lang.String"/>
+	<field name="P_REPORT_NUMBER" class="java.lang.String"/>
+	<field name="Time" class="java.lang.String"/>
+	<field name="auditSeq" class="java.lang.Integer"/>
+	<field name="printDate" class="java.lang.String"/>
+	<field name="numberOfPrints" class="java.lang.Integer"/>
+	<field name="unitTypeAr" class="java.lang.String"/>
+	<field name="serial" class="java.lang.Integer"/>
+	<field name="printedByNameAr" class="java.lang.String"/>
+	<group name="Region" isStartNewPage="true" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{regionName}]]></groupExpression>
+	</group>
+	<group name="Report" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{P_REPORT_NUMBER}]]></groupExpression>
+		<groupHeader>
+			<band height="46">
+				<staticText>
+					<reportElement key="staticText" style="HEAD_FIELD_BORDERS" mode="Opaque" x="418" y="15" width="117" height="30" backcolor="#CCCCCC" uuid="4260414b-6ccf-43d9-9615-89009c8c7551"/>
+					<box>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="DejaVu Sans" size="14"/>
+					</textElement>
+					<text><![CDATA[نوع وحدة التخزين]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" style="HEAD_FIELD_BORDERS" mode="Opaque" x="319" y="15" width="98" height="30" backcolor="#CCCCCC" uuid="5fdd93ef-7bfe-4c2e-9d94-b52bca09798f"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="DejaVu Sans" size="14"/>
+					</textElement>
+					<text><![CDATA[رقم وحدة التخزين]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" style="HEAD_FIELD_BORDERS" mode="Opaque" x="99" y="15" width="112" height="30" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="1b60dab2-e2d4-4954-97bb-b5449f73f9e5">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="DejaVu Sans" size="14"/>
+					</textElement>
+					<text><![CDATA[تاريخ الطباعة]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" style="HEAD_FIELD_BORDERS" mode="Opaque" x="211" y="15" width="107" height="30" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="4c601943-3e7e-4e45-b312-4a05a1d1672b"/>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="DejaVu Sans" size="14"/>
+					</textElement>
+					<text><![CDATA[عدد مرات الطباعة]]></text>
+				</staticText>
+				<staticText>
+					<reportElement key="staticText" style="HEAD_FIELD_BORDERS" mode="Opaque" x="0" y="15" width="98" height="30" isRemoveLineWhenBlank="true" backcolor="#CCCCCC" uuid="0c1b86e3-f8cb-48bc-b530-56c1fdac780e">
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font fontName="DejaVu Sans" size="14"/>
+					</textElement>
+					<text><![CDATA[طبعت بواسطة]]></text>
+				</staticText>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Destination_Group" isStartNewPage="true" isReprintHeaderOnEachPage="true" minHeightToStartNewPage="40">
+		<groupHeader>
+			<band/>
+		</groupHeader>
+	</group>
+	<background>
+		<band/>
+	</background>
+	<title>
+		<band/>
+	</title>
+	<pageHeader>
+		<band height="260">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER}.intValue() == 1)]]></printWhenExpression>
+			<staticText>
+				<reportElement key="staticText" x="116" y="34" width="54" height="20" uuid="372dfb6c-442d-49d3-9b7a-a35463364533"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[التاريخ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="355" y="0" width="180" height="24" uuid="c5d2f948-c008-4d95-b24d-ae2f994f95b3"/>
+				<textElement textAlignment="Center">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<text><![CDATA[المملكة العربية السعودية ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-6" x="0" y="10" width="170" height="24" uuid="41c9c05c-c10f-4a4a-9c9f-91d17f83a38d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="16" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[نظام الأرشفة]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText" x="355" y="89" width="180" height="45" uuid="6f4f976c-0874-4f90-96ac-95e73ccf4ae5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<text><![CDATA[فترة التقرير]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-7" x="0" y="89" width="354" height="45" uuid="f5e44561-2f24-4e65-bf8f-f99470d515bd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportDateInterval}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" stretchType="RelativeToTallestObject" x="355" y="135" width="180" height="45" uuid="13f46c8f-4b6b-4a91-bb88-56296ad18ad9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<text><![CDATA[الإدارة]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField-7" stretchType="RelativeToTallestObject" x="0" y="135" width="354" height="45" uuid="c6e5677f-b155-4045-acca-60d2fdf20e9d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportDepartment}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-7" x="0" y="181" width="354" height="45" uuid="6d347cfa-d39b-4050-b3cd-1f0e62f3f570">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportEmployee}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" x="355" y="181" width="180" height="45" uuid="5a29e1b5-5ccd-4f80-a65e-ad417ee72f0f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<text><![CDATA[الموظف]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="355" y="24" width="180" height="30" uuid="0604d3c3-f8b6-4db8-ac16-b382e475b819"/>
+				<textElement textAlignment="Center">
+					<font fontName="DejaVu Sans" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" x="116" y="54" width="54" height="20" uuid="9062d377-7e65-422d-bc53-c83e1dd628d7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[الوقت]]></text>
+			</staticText>
+			<textField pattern="d/M/yyyy">
+				<reportElement x="0" y="34" width="116" height="20" uuid="3b994c97-1e77-4779-857a-fdf978006a80"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField pattern="HH:mm">
+				<reportElement x="0" y="54" width="116" height="20" uuid="742f2a61-9538-4e01-bfa2-c0b797d056f4"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band/>
+	</columnHeader>
+	<detail>
+		<band height="39">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<elementGroup/>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField" style="FIELD_BORDERS" stretchType="RelativeToTallestObject" x="418" y="0" width="117" height="39" isPrintWhenDetailOverflows="true" uuid="e23be0a6-c525-4c93-baeb-5fef6cee80e5"/>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="DejaVu Sans" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unitTypeAr}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField" style="FIELD_BORDERS" stretchType="RelativeToTallestObject" x="318" y="0" width="99" height="39" isPrintWhenDetailOverflows="true" uuid="3d793dbe-9f27-43a7-ab8a-0ddd2f317ecc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="DejaVu Sans" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{serial}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField" style="FIELD_BORDERS" stretchType="RelativeToTallestObject" x="211" y="0" width="107" height="39" isPrintWhenDetailOverflows="true" uuid="c70ac4d6-2cde-435f-b268-52551afc8436">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="DejaVu Sans" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numberOfPrints}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField" style="FIELD_BORDERS" stretchType="RelativeToTallestObject" x="98" y="0" width="112" height="39" isPrintWhenDetailOverflows="true" uuid="e03fa61f-c2c7-4883-a808-198a7fdd41f8"/>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="DejaVu Sans" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{printDate}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField" style="FIELD_BORDERS" stretchType="RelativeToTallestObject" x="0" y="0" width="98" height="39" isPrintWhenDetailOverflows="true" uuid="3532581a-1aa4-4af0-a059-09aa69754edd">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="html">
+					<font fontName="DejaVu Sans" size="13"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{printedByNameAr}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="29">
+			<staticText>
+				<reportElement key="staticText-12" x="472" y="9" width="63" height="20" uuid="cd2dc2e6-549c-4480-92b2-1e880bbb0b6a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<text><![CDATA[طبع بواسطة]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-7" x="308" y="9" width="164" height="20" uuid="1d186d7b-201b-4020-9ac3-ff5b9465b89a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_PrintedBy}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-2" x="0" y="-12" width="535" height="1" uuid="27f9df7c-8c2a-48b9-a23e-3cc5f5566e03"/>
+			</line>
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField" x="31" y="9" width="78" height="20" uuid="973b65f9-0870-4a82-9a5d-1929d5179b39"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA["  صفحة  "+ $V{PAGE_NUMBER} + "  من  "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" isBlankWhenNull="false">
+				<reportElement key="textField" x="1" y="9" width="29" height="20" uuid="36df4962-a5ee-41e2-ac50-a916e0abec6f"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA["" + $V{PAGE_NUMBER} + ""]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnFooter>
+	<pageFooter>
+		<band/>
+	</pageFooter>
+	<summary>
+		<band/>
+	</summary>
+</jasperReport>

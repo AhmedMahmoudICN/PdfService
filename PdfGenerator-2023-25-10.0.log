@@ -1,0 +1,871 @@
+2023-10-10 09:18:53.589 ERROR 1256 --- [WebContainer : 4] c.d.pdf.controller.PdfController         : Error generating print barcode report
+
+java.lang.Exception: Error generating data for Report
+	at com.dataserve.pdf.service.PdfGeneratorService.generatePrintBarcodeReport(PdfGeneratorService.java:96) ~[classes/:na]
+	at com.dataserve.pdf.controller.PdfController.generatePrintBarcodeReport(PdfController.java:113) ~[classes/:na]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:1.8.0]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:90) ~[na:1.8.0]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:55) ~[na:1.8.0]
+	at java.lang.reflect.Method.invoke(Method.java:508) ~[na:1.8.0]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1071) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:964) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909) [spring-webmvc-5.3.25.jar:5.3.25]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:707) [javax.j2ee.servlet.jar:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883) [spring-webmvc-5.3.25.jar:5.3.25]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790) [javax.j2ee.servlet.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.service(ServletWrapper.java:1235) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.handleRequest(ServletWrapper.java:779) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.handleRequest(ServletWrapper.java:478) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapperImpl.handleRequest(ServletWrapperImpl.java:179) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.invokeTarget(WebAppFilterChain.java:143) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:96) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter.doFilter(ErrorPageFilter.java:126) [spring-boot-2.7.9.jar:2.7.9]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter.access$000(ErrorPageFilter.java:64) [spring-boot-2.7.9.jar:2.7.9]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter$1.doFilterInternal(ErrorPageFilter.java:101) [spring-boot-2.7.9.jar:2.7.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter.doFilter(ErrorPageFilter.java:119) [spring-boot-2.7.9.jar:2.7.9]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterManager.doFilter(WebAppFilterManager.java:979) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterManager.invokeFilters(WebAppFilterManager.java:1119) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.webapp.WebApp.handleRequest(WebApp.java:4238) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.webapp.WebAppImpl.handleRequest(WebAppImpl.java:2210) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.webapp.WebGroup.handleRequest(WebGroup.java:304) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.WebContainer.handleRequest(WebContainer.java:1033) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.WSWebContainer.handleRequest(WSWebContainer.java:1817) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.channel.WCChannelLink.ready(WCChannelLink.java:382) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.handleDiscrimination(HttpInboundLink.java:465) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.handleNewRequest(HttpInboundLink.java:532) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.processRequest(HttpInboundLink.java:318) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.ready(HttpInboundLink.java:289) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.tcp.channel.impl.NewConnectionInitialReadCallback.sendToDiscriminators(NewConnectionInitialReadCallback.java:214) [na:CCX.CF [o1800.01]]
+	at com.ibm.ws.tcp.channel.impl.NewConnectionInitialReadCallback.complete(NewConnectionInitialReadCallback.java:113) [na:CCX.CF [o1800.01]]
+	at com.ibm.ws.tcp.channel.impl.AioReadCompletionListener.futureCompleted(AioReadCompletionListener.java:175) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.AbstractAsyncFuture.invokeCallback(AbstractAsyncFuture.java:217) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.AsyncChannelFuture.fireCompletionActions(AsyncChannelFuture.java:161) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.AsyncFuture.completed(AsyncFuture.java:138) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.ResultHandler.complete(ResultHandler.java:204) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.ResultHandler.runEventProcessingLoop(ResultHandler.java:775) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.ResultHandler$2.run(ResultHandler.java:905) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.util.ThreadPool$Worker.run(ThreadPool.java:1909) [com.ibm.ws.runtime.jar:na]
+Caused by: net.sf.jasperreports.engine.util.JRFontNotFoundException: Font "DIN Next LT Arabic" is not available to the JVM. See the Javadoc for more details.
+	at net.sf.jasperreports.engine.fonts.FontUtil.checkAwtFont(FontUtil.java:581) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.loadFont(SimpleTextLineWrapper.java:361) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.getGeneralFontInfo(SimpleTextLineWrapper.java:331) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.createFontInfo(SimpleTextLineWrapper.java:271) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.start(SimpleTextLineWrapper.java:233) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.TextMeasurer.measure(TextMeasurer.java:562) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillTextElement.chopTextElement(JRFillTextElement.java:648) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillStaticText.prepare(JRFillStaticText.java:179) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillElementContainer.prepareElements(JRFillElementContainer.java:542) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillBand.fill(JRFillBand.java:453) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillBand.fill(JRFillBand.java:428) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillBandNoOverflow(JRVerticalFiller.java:461) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillPageHeader(JRVerticalFiller.java:420) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillReportStart(JRVerticalFiller.java:269) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillReport(JRVerticalFiller.java:119) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRBaseFiller.fill(JRBaseFiller.java:622) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.BaseReportFiller.fill(BaseReportFiller.java:433) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFiller.fill(JRFiller.java:162) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFiller.fill(JRFiller.java:145) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.JasperFillManager.fill(JasperFillManager.java:758) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.JasperFillManager.fill(JasperFillManager.java:739) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.JasperFillManager.fillReport(JasperFillManager.java:1061) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at com.dataserve.pdf.service.PdfGeneratorService.generatePrintBarcodeReport(PdfGeneratorService.java:91) ~[classes/:na]
+	... 65 common frames omitted
+
+2023-10-10 10:30:00.178  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 10:30:00.195 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 10:30:00.198  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 10:30:00.333  INFO 17344 --- [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\Administrator\.m2\repository\xalan\xalan\2.7.2\xalan-2.7.2.jar referenced one or more files that do not exist: file:/C:/Users/Administrator/.m2/repository/xalan/xalan/2.7.2/xercesImpl.jar,file:/C:/Users/Administrator/.m2/repository/xalan/xalan/2.7.2/xml-apis.jar,file:/C:/Users/Administrator/.m2/repository/xalan/xalan/2.7.2/serializer.jar
+2023-10-10 10:30:00.334  INFO 17344 --- [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\Administrator\.m2\repository\xalan\serializer\2.7.2\serializer-2.7.2.jar referenced one or more files that do not exist: file:/C:/Users/Administrator/.m2/repository/xalan/serializer/2.7.2/xml-apis.jar
+2023-10-10 10:30:00.334  INFO 17344 --- [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\Administrator\.m2\repository\com\sun\xml\bind\jaxb-impl\2.2.3-1\jaxb-impl-2.2.3-1.jar referenced one or more files that do not exist: file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/jaxb-api.jar,file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/activation.jar,file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/jsr173_1.0_api.jar,file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/jaxb1-impl.jar
+2023-10-10 10:30:00.335  INFO 17344 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-10-10 10:30:00.335  INFO 17344 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-10-10 10:30:02.665  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 10:30:02.690  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 10:30:02.691  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 10:30:02.900  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 10:30:02.900  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2563 ms
+2023-10-10 10:30:03.866  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 10:30:03.944  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 10:30:03.966  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 4.711 seconds (JVM running for 7.84)
+2023-10-10 10:30:21.249  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 10:31:42.321  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 3 class path changes (0 additions, 0 deletions, 3 modifications)
+2023-10-10 10:31:42.590  INFO 17344 --- [Thread-7] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 10:31:42.596  INFO 17344 --- [Thread-7] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 10:31:43.544  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 10:31:43.545 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 10:31:43.546  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 10:31:44.635  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 10:31:44.637  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 10:31:44.638  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 10:31:44.680  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 10:31:44.681  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1126 ms
+2023-10-10 10:31:44.994  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 10:31:45.016  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 10:31:45.029  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.602 seconds (JVM running for 108.903)
+2023-10-10 10:31:45.039  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 10:31:50.187  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 10:35:01.210  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 4 class path changes (0 additions, 2 deletions, 2 modifications)
+2023-10-10 10:35:01.285  INFO 17344 --- [Thread-13] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 10:35:01.289  INFO 17344 --- [Thread-13] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 10:35:01.589  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 10:35:01.590 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 10:35:01.591  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 10:35:02.006  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 10:35:02.008  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 10:35:02.008  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 10:35:02.030  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 10:35:02.030  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 435 ms
+2023-10-10 10:35:02.221  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 10:35:02.236  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 10:35:02.249  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.712 seconds (JVM running for 306.123)
+2023-10-10 10:35:02.258  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 10:35:43.465  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 10:38:49.137  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 5 class path changes (0 additions, 0 deletions, 5 modifications)
+2023-10-10 10:38:49.206  INFO 17344 --- [Thread-21] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 10:38:49.212  INFO 17344 --- [Thread-21] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 10:38:49.671  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 10:38:49.671 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 10:38:49.672  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 10:38:50.407  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 10:38:50.408  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 10:38:50.409  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 10:38:50.424  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 10:38:50.425  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 747 ms
+2023-10-10 10:38:50.636  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 10:38:50.656  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 10:38:50.672  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.087 seconds (JVM running for 534.546)
+2023-10-10 10:38:50.677  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 10:39:15.990  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 10:54:20.809  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 10:54:20.891  INFO 17344 --- [Thread-28] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 10:54:20.894  INFO 17344 --- [Thread-28] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 10:54:20.912  WARN 17344 --- [Thread-28] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 10:54:21.266  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 10:54:21.268 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 10:54:21.268  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 10:54:21.987  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 10:54:21.988  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 10:54:21.989  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 10:54:22.008  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 10:54:22.008  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 736 ms
+2023-10-10 10:54:22.181  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 10:54:22.197  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 10:54:22.207  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.012 seconds (JVM running for 1466.081)
+2023-10-10 10:54:22.211  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 10:54:31.827  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 11:30:12.023  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 6 class path changes (0 additions, 0 deletions, 6 modifications)
+2023-10-10 11:30:12.254  INFO 17344 --- [Thread-34] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 11:30:12.269  INFO 17344 --- [Thread-34] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 11:30:13.401  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 11:30:13.402 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 11:30:13.402  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 11:30:17.960  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 11:30:17.962  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 11:30:17.962  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 11:30:17.982  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 11:30:17.982  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4571 ms
+2023-10-10 11:30:18.201  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 11:30:18.223  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 11:30:18.231  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 4.947 seconds (JVM running for 3622.105)
+2023-10-10 11:30:18.236  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 11:30:25.867  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 11:30:26.075  INFO 17344 --- [Thread-42] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 11:30:26.531  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 11:30:26.532 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 11:30:26.532  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 11:30:27.108  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 11:30:27.109  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 11:30:27.110  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 11:30:27.126  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 11:30:27.127  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 588 ms
+2023-10-10 11:30:27.308  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 11:30:27.323  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 11:30:27.341  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.897 seconds (JVM running for 3631.215)
+2023-10-10 11:30:27.355  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 11:31:25.238  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 11:31:25.349  INFO 17344 --- [Thread-50] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 11:31:25.638  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 11:31:25.639 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 11:31:25.639  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 11:31:26.121  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 11:31:26.122  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 11:31:26.123  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 11:31:26.139  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 11:31:26.139  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 494 ms
+2023-10-10 11:31:26.320  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 11:31:26.344  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 11:31:26.369  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.793 seconds (JVM running for 3690.243)
+2023-10-10 11:31:26.374  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 12:38:44.826  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 6 class path changes (0 additions, 0 deletions, 6 modifications)
+2023-10-10 12:38:45.519  INFO 17344 --- [Thread-57] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 12:38:48.750  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 12:38:48.751 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 12:38:48.751  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 12:38:51.471  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 12:38:51.473  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 12:38:51.473  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 12:38:51.497  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 12:38:51.497  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2740 ms
+2023-10-10 12:38:51.816  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 12:38:51.839  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 12:38:51.860  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 3.196 seconds (JVM running for 7735.734)
+2023-10-10 12:38:51.872  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 12:38:57.193  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 12:45:12.987  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 6 class path changes (0 additions, 0 deletions, 6 modifications)
+2023-10-10 12:45:13.070  INFO 17344 --- [Thread-65] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 12:45:13.076  INFO 17344 --- [Thread-65] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 12:45:13.536  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 12:45:13.537 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 12:45:13.539  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 12:45:14.049  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 12:45:14.050  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 12:45:14.051  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 12:45:14.063  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 12:45:14.063  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 519 ms
+2023-10-10 12:45:14.215  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 12:45:14.232  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 12:45:14.242  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.757 seconds (JVM running for 8118.116)
+2023-10-10 12:45:14.250  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 12:45:21.928  INFO 17344 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 12:55:27.088 ERROR 1256 --- [WebContainer : 9] c.d.pdf.controller.PdfController         : Error generating print barcode report
+
+java.lang.Exception: Error generating data for Report
+	at com.dataserve.pdf.service.PdfGeneratorService.generatePrintBarcodeReport(PdfGeneratorService.java:96) ~[classes/:na]
+	at com.dataserve.pdf.controller.PdfController.generatePrintBarcodeReport(PdfController.java:113) ~[classes/:na]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:1.8.0]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:90) ~[na:1.8.0]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:55) ~[na:1.8.0]
+	at java.lang.reflect.Method.invoke(Method.java:508) ~[na:1.8.0]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1071) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:964) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909) [spring-webmvc-5.3.25.jar:5.3.25]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:707) [javax.j2ee.servlet.jar:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883) [spring-webmvc-5.3.25.jar:5.3.25]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:790) [javax.j2ee.servlet.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.service(ServletWrapper.java:1235) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.handleRequest(ServletWrapper.java:779) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapper.handleRequest(ServletWrapper.java:478) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.ServletWrapperImpl.handleRequest(ServletWrapperImpl.java:179) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.invokeTarget(WebAppFilterChain.java:143) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:96) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter.doFilter(ErrorPageFilter.java:126) [spring-boot-2.7.9.jar:2.7.9]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter.access$000(ErrorPageFilter.java:64) [spring-boot-2.7.9.jar:2.7.9]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter$1.doFilterInternal(ErrorPageFilter.java:101) [spring-boot-2.7.9.jar:2.7.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.boot.web.servlet.support.ErrorPageFilter.doFilter(ErrorPageFilter.java:119) [spring-boot-2.7.9.jar:2.7.9]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at com.ibm.ws.webcontainer.filter.FilterInstanceWrapper.doFilter(FilterInstanceWrapper.java:197) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterChain.doFilter(WebAppFilterChain.java:90) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterManager.doFilter(WebAppFilterManager.java:979) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.filter.WebAppFilterManager.invokeFilters(WebAppFilterManager.java:1119) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.servlet.CacheServletWrapper.handleRequest(CacheServletWrapper.java:82) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.WebContainer.handleRequest(WebContainer.java:966) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.WSWebContainer.handleRequest(WSWebContainer.java:1817) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.webcontainer.channel.WCChannelLink.ready(WCChannelLink.java:382) [com.ibm.ws.webcontainer.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.handleDiscrimination(HttpInboundLink.java:465) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.handleNewRequest(HttpInboundLink.java:532) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.processRequest(HttpInboundLink.java:318) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.http.channel.inbound.impl.HttpInboundLink.ready(HttpInboundLink.java:289) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.tcp.channel.impl.NewConnectionInitialReadCallback.sendToDiscriminators(NewConnectionInitialReadCallback.java:214) [na:CCX.CF [o1800.01]]
+	at com.ibm.ws.tcp.channel.impl.NewConnectionInitialReadCallback.complete(NewConnectionInitialReadCallback.java:113) [na:CCX.CF [o1800.01]]
+	at com.ibm.ws.tcp.channel.impl.AioReadCompletionListener.futureCompleted(AioReadCompletionListener.java:175) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.AbstractAsyncFuture.invokeCallback(AbstractAsyncFuture.java:217) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.AsyncChannelFuture.fireCompletionActions(AsyncChannelFuture.java:161) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.AsyncFuture.completed(AsyncFuture.java:138) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.ResultHandler.complete(ResultHandler.java:204) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.ResultHandler.runEventProcessingLoop(ResultHandler.java:775) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.io.async.ResultHandler$2.run(ResultHandler.java:905) [com.ibm.ws.runtime.jar:na]
+	at com.ibm.ws.util.ThreadPool$Worker.run(ThreadPool.java:1909) [com.ibm.ws.runtime.jar:na]
+Caused by: net.sf.jasperreports.engine.util.JRFontNotFoundException: Font "DIN Next LT Arabic" is not available to the JVM. See the Javadoc for more details.
+	at net.sf.jasperreports.engine.fonts.FontUtil.checkAwtFont(FontUtil.java:581) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.loadFont(SimpleTextLineWrapper.java:361) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.getGeneralFontInfo(SimpleTextLineWrapper.java:331) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.createFontInfo(SimpleTextLineWrapper.java:271) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.SimpleTextLineWrapper.start(SimpleTextLineWrapper.java:233) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.TextMeasurer.measure(TextMeasurer.java:562) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillTextElement.chopTextElement(JRFillTextElement.java:648) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillStaticText.prepare(JRFillStaticText.java:179) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillElementContainer.prepareElements(JRFillElementContainer.java:542) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillBand.fill(JRFillBand.java:453) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFillBand.fill(JRFillBand.java:428) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillBandNoOverflow(JRVerticalFiller.java:461) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillPageHeader(JRVerticalFiller.java:420) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillReportStart(JRVerticalFiller.java:269) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRVerticalFiller.fillReport(JRVerticalFiller.java:119) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRBaseFiller.fill(JRBaseFiller.java:622) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.BaseReportFiller.fill(BaseReportFiller.java:433) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFiller.fill(JRFiller.java:162) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.fill.JRFiller.fill(JRFiller.java:145) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.JasperFillManager.fill(JasperFillManager.java:758) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.JasperFillManager.fill(JasperFillManager.java:739) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at net.sf.jasperreports.engine.JasperFillManager.fillReport(JasperFillManager.java:1061) ~[jasperreports-6.20.0.jar:6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad]
+	at com.dataserve.pdf.service.PdfGeneratorService.generatePrintBarcodeReport(PdfGeneratorService.java:91) ~[classes/:na]
+	... 63 common frames omitted
+
+2023-10-10 13:01:44.161  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 4 class path changes (0 additions, 0 deletions, 4 modifications)
+2023-10-10 13:01:44.843  INFO 17344 --- [Thread-73] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 13:01:44.891  INFO 17344 --- [Thread-73] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 13:01:47.240  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 13:01:47.240 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 13:01:47.241  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 13:01:47.973  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 13:01:47.975  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 13:01:47.975  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 13:01:47.991  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 13:01:47.991  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 745 ms
+2023-10-10 13:01:48.162  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 13:01:48.176  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 13:01:48.187  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.03 seconds (JVM running for 9112.061)
+2023-10-10 13:01:48.196  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 13:08:59.092  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 13:08:59.204  INFO 17344 --- [Thread-79] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 13:08:59.609  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 13:08:59.610 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 13:08:59.611  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 13:09:01.269  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 13:09:01.275  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 13:09:01.275  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 13:09:01.291  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 13:09:01.292  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1671 ms
+2023-10-10 13:09:01.483  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 13:09:01.496  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 13:09:01.504  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.996 seconds (JVM running for 9545.378)
+2023-10-10 13:09:01.506  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 13:10:00.564  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 13:11:41.726  INFO 13344 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : Starting PDFGeneratorApplicationTests using Java 1.8.0_144 on MCFN with PID 13344 (started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 13:11:41.744 DEBUG 13344 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 13:11:41.746  INFO 13344 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 13:11:46.354  INFO 13344 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : Started PDFGeneratorApplicationTests in 5.37 seconds (JVM running for 7.87)
+2023-10-10 13:13:40.708 ERROR 17344 --- [http-nio-8080-exec-5] c.d.pdf.controller.PdfController         : Error generating departments report
+
+java.lang.NullPointerException: null
+	at java.text.SimpleDateFormat.parse(SimpleDateFormat.java:1439) ~[na:1.8.0_144]
+	at java.text.DateFormat.parse(DateFormat.java:364) ~[na:1.8.0_144]
+	at com.dataserve.pdf.controller.PdfController.generateDepartmentsReport(PdfController.java:61) ~[classes/:na]
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:1.8.0_144]
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[na:1.8.0_144]
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:1.8.0_144]
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[na:1.8.0_144]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1071) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:964) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006) [spring-webmvc-5.3.25.jar:5.3.25]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909) [spring-webmvc-5.3.25.jar:5.3.25]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:696) [tomcat-embed-core-9.0.71.jar:4.0.FR]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883) [spring-webmvc-5.3.25.jar:5.3.25]
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:779) [tomcat-embed-core-9.0.71.jar:4.0.FR]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:227) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:53) [tomcat-embed-websocket-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) [spring-web-5.3.25.jar:5.3.25]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:117) [spring-web-5.3.25.jar:5.3.25]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:189) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:162) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:177) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:97) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:541) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:135) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:92) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:78) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:360) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:65) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:891) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1784) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:49) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) [tomcat-embed-core-9.0.71.jar:9.0.71]
+	at java.lang.Thread.run(Thread.java:748) [na:1.8.0_144]
+
+2023-10-10 13:49:39.915  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 3 class path changes (0 additions, 0 deletions, 3 modifications)
+2023-10-10 13:49:40.215  INFO 17344 --- [Thread-87] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 13:49:40.241  INFO 17344 --- [Thread-87] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 13:49:40.313  WARN 17344 --- [Thread-87] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-14] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 13:49:40.315  WARN 17344 --- [Thread-87] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-15] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 13:49:40.318  WARN 17344 --- [Thread-87] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [Batik CleanerThread] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:143)
+ java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:164)
+ org.apache.batik.util.CleanerThread.run(CleanerThread.java:106)
+2023-10-10 13:49:42.425  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 13:49:42.426 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 13:49:42.426  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 13:49:43.439  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 13:49:43.440  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 13:49:43.440  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 13:49:43.455  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 13:49:43.455  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1021 ms
+2023-10-10 13:49:43.589  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 13:49:43.600  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 13:49:43.608  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.313 seconds (JVM running for 11987.482)
+2023-10-10 13:49:43.613  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 13:49:48.079  INFO 17344 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 13:49:48.087 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.BaseReportFiller       : Fill 1: created for Barcode
+2023-10-10 13:49:48.089 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.util.CompiledClassesLoader  : loading compiled class Barcode_1696934834136_924085
+2023-10-10 13:49:48.092 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.BaseReportFiller       : created delayed actions 1 for filler 1
+2023-10-10 13:49:48.093 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRFillBand             : Origin {reportName: null, groupName: null,bandType: BACKGROUND} for band 343930862
+2023-10-10 13:49:48.093 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.e.DefaultExtensionsRegistry        : Loading registries for cache key TomcatEmbeddedWebappClassLoader
+  context: ROOT
+  delegate: true
+----------> Parent Classloader:
+org.springframework.boot.devtools.restart.classloader.RestartClassLoader@432260e2
+
+2023-10-10 13:49:48.094 DEBUG 17344 --- [http-nio-8080-exec-2] n.sf.jasperreports.engine.util.JRLoader  : Found resource jasperreports_extension.properties at jar:file:/C:/Users/Administrator/.m2/repository/net/sf/jasperreports/jasperreports/6.20.0/jasperreports-6.20.0.jar!/jasperreports_extension.properties in classloader sun.misc.Launcher$AppClassLoader@18b4aac2
+2023-10-10 13:49:48.094 DEBUG 17344 --- [http-nio-8080-exec-2] n.sf.jasperreports.engine.util.JRLoader  : Found resource jasperreports_extension.properties at jar:file:/C:/Users/Administrator/.m2/repository/net/sf/jasperreports/jasperreports-fonts/6.20.0/jasperreports-fonts-6.20.0.jar!/jasperreports_extension.properties in classloader sun.misc.Launcher$AppClassLoader@18b4aac2
+2023-10-10 13:49:48.095 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRFillObjectFactory    : tracking dataset runs
+2023-10-10 13:49:48.095 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRFillObjectFactory    : poping tracked dataset runs
+2023-10-10 13:49:48.095 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRFillBand             : Origin {reportName: null, groupName: null,bandType: DETAIL} for band 1095875040
+2023-10-10 13:49:48.096 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRVerticalFiller       : Filler 1 - pageHeight: 110, columnFooterOffsetY: 110, lastPageColumnFooterOffsetY: 110
+2023-10-10 13:49:48.096 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRBaseFiller           : Fill 1: filling report
+2023-10-10 13:49:48.096 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRBaseFiller           : max page width is 2097152000
+2023-10-10 13:49:48.096 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRBaseFiller           : Fill 1: adding page 1
+2023-10-10 13:49:48.097 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRVerticalFiller       : Fill 1: detail at 0
+2023-10-10 13:49:48.100 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.util.DeduplicableRegistry   : Added object net.sf.jasperreports.engine.fill.JRTemplateImage@3574c88d
+2023-10-10 13:49:48.101 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: BAND, group: null, band: 1095875040}
+2023-10-10 13:49:48.101 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: COLUMN, group: null, band: 0}
+2023-10-10 13:49:48.101 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: PAGE, group: null, band: 0}
+2023-10-10 13:49:48.101 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: REPORT, group: null, band: 0}
+2023-10-10 13:49:48.101 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: MASTER, group: null, band: 0}
+2023-10-10 13:49:48.101 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.engine.fill.JRBaseFiller           : Fill 1: ended
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block DEVANAGARI
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block BENGALI
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TELUGU
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TAMIL
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block GUJARATI
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block KANNADA
+2023-10-10 13:49:48.104 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block MALAYALAM
+2023-10-10 13:49:48.105 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block ORIYA
+2023-10-10 13:49:48.105 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block GURMUKHI
+2023-10-10 13:49:48.105 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block SINHALA
+2023-10-10 13:49:48.105 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TIBETAN
+2023-10-10 13:49:48.105 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block KHMER
+2023-10-10 13:49:48.105 DEBUG 17344 --- [http-nio-8080-exec-2] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block MYANMAR
+2023-10-10 13:56:39.020  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 13:56:39.488  INFO 17344 --- [Thread-96] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 13:56:39.509  INFO 17344 --- [Thread-96] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 13:56:42.317  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 13:56:42.317 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 13:56:42.318  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 13:56:43.263  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 13:56:43.264  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 13:56:43.265  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 13:56:43.282  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 13:56:43.283  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 958 ms
+2023-10-10 13:56:43.538  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 13:56:43.567  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 13:56:43.593  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.432 seconds (JVM running for 12407.467)
+2023-10-10 13:56:43.607  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 13:58:04.261  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 13:58:04.288 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.BaseReportFiller       : Fill 1: created for Barcode
+2023-10-10 13:58:04.289 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.util.CompiledClassesLoader  : loading compiled class Barcode_1696934834136_924085
+2023-10-10 13:58:04.292 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.BaseReportFiller       : created delayed actions 1 for filler 1
+2023-10-10 13:58:04.297 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillBand             : Origin {reportName: null, groupName: null,bandType: BACKGROUND} for band 1910116745
+2023-10-10 13:58:04.298 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.e.DefaultExtensionsRegistry        : Loading registries for cache key TomcatEmbeddedWebappClassLoader
+  context: ROOT
+  delegate: true
+----------> Parent Classloader:
+org.springframework.boot.devtools.restart.classloader.RestartClassLoader@39cec38e
+
+2023-10-10 13:58:04.298 DEBUG 17344 --- [http-nio-8080-exec-1] n.sf.jasperreports.engine.util.JRLoader  : Found resource jasperreports_extension.properties at jar:file:/C:/Users/Administrator/.m2/repository/net/sf/jasperreports/jasperreports/6.20.0/jasperreports-6.20.0.jar!/jasperreports_extension.properties in classloader sun.misc.Launcher$AppClassLoader@18b4aac2
+2023-10-10 13:58:04.298 DEBUG 17344 --- [http-nio-8080-exec-1] n.sf.jasperreports.engine.util.JRLoader  : Found resource jasperreports_extension.properties at jar:file:/C:/Users/Administrator/.m2/repository/net/sf/jasperreports/jasperreports-fonts/6.20.0/jasperreports-fonts-6.20.0.jar!/jasperreports_extension.properties in classloader sun.misc.Launcher$AppClassLoader@18b4aac2
+2023-10-10 13:58:04.298 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillObjectFactory    : tracking dataset runs
+2023-10-10 13:58:04.299 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillObjectFactory    : poping tracked dataset runs
+2023-10-10 13:58:04.299 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillBand             : Origin {reportName: null, groupName: null,bandType: DETAIL} for band 152982729
+2023-10-10 13:58:04.300 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRVerticalFiller       : Filler 1 - pageHeight: 110, columnFooterOffsetY: 110, lastPageColumnFooterOffsetY: 110
+2023-10-10 13:58:04.300 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : Fill 1: filling report
+2023-10-10 13:58:04.300 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : max page width is 2097152000
+2023-10-10 13:58:04.301 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : Fill 1: adding page 1
+2023-10-10 13:58:04.301 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRVerticalFiller       : Fill 1: detail at 0
+2023-10-10 13:58:04.311 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.util.DeduplicableRegistry   : Added object net.sf.jasperreports.engine.fill.JRTemplateImage@f55639f
+2023-10-10 13:58:04.311 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: BAND, group: null, band: 152982729}
+2023-10-10 13:58:04.311 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: COLUMN, group: null, band: 0}
+2023-10-10 13:58:04.311 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: PAGE, group: null, band: 0}
+2023-10-10 13:58:04.312 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: REPORT, group: null, band: 0}
+2023-10-10 13:58:04.312 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: MASTER, group: null, band: 0}
+2023-10-10 13:58:04.312 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : Fill 1: ended
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block DEVANAGARI
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block BENGALI
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TELUGU
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TAMIL
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block GUJARATI
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block KANNADA
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block MALAYALAM
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block ORIYA
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block GURMUKHI
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block SINHALA
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TIBETAN
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block KHMER
+2023-10-10 13:58:04.323 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block MYANMAR
+2023-10-10 14:00:37.225  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 14:00:37.285  INFO 17344 --- [Thread-104] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:00:37.288  INFO 17344 --- [Thread-104] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 14:00:37.298  WARN 17344 --- [Thread-104] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-18] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 14:00:37.553  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 14:00:37.553 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 14:00:37.553  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 14:00:38.117  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 14:00:38.118  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 14:00:38.118  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 14:00:38.134  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 14:00:38.134  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 578 ms
+2023-10-10 14:00:38.241  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 14:00:38.252  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 14:00:38.265  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.758 seconds (JVM running for 12642.139)
+2023-10-10 14:00:38.269  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 14:01:18.336  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 14:01:18.353 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.BaseReportFiller       : Fill 1: created for Barcode
+2023-10-10 14:01:18.353 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.util.CompiledClassesLoader  : loading compiled class Barcode_1696935611626_134198
+2023-10-10 14:01:18.354 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.BaseReportFiller       : created delayed actions 1 for filler 1
+2023-10-10 14:01:18.355 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillBand             : Origin {reportName: null, groupName: null,bandType: BACKGROUND} for band 1790207791
+2023-10-10 14:01:18.355 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.e.DefaultExtensionsRegistry        : Loading registries for cache key TomcatEmbeddedWebappClassLoader
+  context: ROOT
+  delegate: true
+----------> Parent Classloader:
+org.springframework.boot.devtools.restart.classloader.RestartClassLoader@7fdcae6f
+
+2023-10-10 14:01:18.356 DEBUG 17344 --- [http-nio-8080-exec-1] n.sf.jasperreports.engine.util.JRLoader  : Found resource jasperreports_extension.properties at jar:file:/C:/Users/Administrator/.m2/repository/net/sf/jasperreports/jasperreports/6.20.0/jasperreports-6.20.0.jar!/jasperreports_extension.properties in classloader sun.misc.Launcher$AppClassLoader@18b4aac2
+2023-10-10 14:01:18.356 DEBUG 17344 --- [http-nio-8080-exec-1] n.sf.jasperreports.engine.util.JRLoader  : Found resource jasperreports_extension.properties at jar:file:/C:/Users/Administrator/.m2/repository/net/sf/jasperreports/jasperreports-fonts/6.20.0/jasperreports-fonts-6.20.0.jar!/jasperreports_extension.properties in classloader sun.misc.Launcher$AppClassLoader@18b4aac2
+2023-10-10 14:01:18.357 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillObjectFactory    : tracking dataset runs
+2023-10-10 14:01:18.357 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillObjectFactory    : poping tracked dataset runs
+2023-10-10 14:01:18.357 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRFillBand             : Origin {reportName: null, groupName: null,bandType: DETAIL} for band 1913020140
+2023-10-10 14:01:18.358 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRVerticalFiller       : Filler 1 - pageHeight: 110, columnFooterOffsetY: 110, lastPageColumnFooterOffsetY: 110
+2023-10-10 14:01:18.358 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : Fill 1: filling report
+2023-10-10 14:01:18.358 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : max page width is 2097152000
+2023-10-10 14:01:18.358 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : Fill 1: adding page 1
+2023-10-10 14:01:18.358 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRVerticalFiller       : Fill 1: detail at 0
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.util.DeduplicableRegistry   : Added object net.sf.jasperreports.engine.fill.JRTemplateImage@73ad7e17
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: BAND, group: null, band: 1913020140}
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: COLUMN, group: null, band: 0}
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: PAGE, group: null, band: 0}
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: REPORT, group: null, band: 0}
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.DelayedFillActions     : 1 running delayed actions on {type: MASTER, group: null, band: 0}
+2023-10-10 14:01:18.362 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.engine.fill.JRBaseFiller           : Fill 1: ended
+2023-10-10 14:01:18.364 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block DEVANAGARI
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block BENGALI
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TELUGU
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TAMIL
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block GUJARATI
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block KANNADA
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block MALAYALAM
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block ORIYA
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block GURMUKHI
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block SINHALA
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block TIBETAN
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block KHMER
+2023-10-10 14:01:18.365 DEBUG 17344 --- [http-nio-8080-exec-1] n.s.j.export.pdf.classic.GlyphRendering  : glyph renderer block MYANMAR
+2023-10-10 14:06:56.284  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 20 class path changes (0 additions, 9 deletions, 11 modifications)
+2023-10-10 14:06:58.219  INFO 17344 --- [Thread-111] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:06:59.195  INFO 17344 --- [Thread-111] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 14:06:59.483  WARN 17344 --- [Thread-111] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-20] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 14:07:04.644  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 14:07:04.660 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 14:07:04.661  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 14:07:05.857  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 14:07:05.883  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 14:07:05.885  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 14:07:05.930  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 14:07:05.930  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1252 ms
+2023-10-10 14:07:06.248  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 14:07:06.271  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 14:07:06.319  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.797 seconds (JVM running for 13030.193)
+2023-10-10 14:07:06.323  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 14:07:07.669  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 9 class path changes (9 additions, 0 deletions, 0 modifications)
+2023-10-10 14:07:07.788  INFO 17344 --- [Thread-119] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:07:08.844  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 14:07:08.844 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 14:07:08.844  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 14:07:09.270  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 14:07:09.272  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 14:07:09.273  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 14:07:09.300  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 14:07:09.301  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 452 ms
+2023-10-10 14:07:09.435  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 14:07:09.447  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 14:07:09.453  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.678 seconds (JVM running for 13033.327)
+2023-10-10 14:07:09.455  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 14:07:17.874  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 14:07:17.936  INFO 17344 --- [Thread-125] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:07:18.164  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 14:07:18.164 DEBUG 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Running with Spring Boot v2.7.9, Spring v5.3.25
+2023-10-10 14:07:18.165  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 14:07:18.539  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 14:07:18.540  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 14:07:18.540  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 14:07:18.554  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 14:07:18.554  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 385 ms
+2023-10-10 14:07:18.665  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 14:07:18.675  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 14:07:18.684  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.573 seconds (JVM running for 13042.557)
+2023-10-10 14:07:18.706  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 14:07:24.118  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 14:07:24.286  INFO 17344 --- [Thread-131] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:07:24.602  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 14:07:24.603  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 14:07:25.120  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 14:07:25.121  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 14:07:25.121  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 14:07:25.143  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 14:07:25.144  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 536 ms
+2023-10-10 14:07:25.351  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 14:07:25.420  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 14:07:25.474  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.943 seconds (JVM running for 13049.347)
+2023-10-10 14:07:25.570  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 14:07:41.738  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 14:19:11.518  INFO 17344 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 14:19:12.738  INFO 17344 --- [Thread-137] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:19:12.766  INFO 17344 --- [Thread-137] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 14:19:16.520  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 17344 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 14:19:16.521  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 14:19:17.649  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 14:19:17.650  INFO 17344 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 14:19:17.651  INFO 17344 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 14:19:17.672  INFO 17344 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 14:19:17.672  INFO 17344 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1144 ms
+2023-10-10 14:19:17.932  INFO 17344 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 14:19:17.952  INFO 17344 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 14:19:17.965  INFO 17344 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.576 seconds (JVM running for 13761.839)
+2023-10-10 14:19:17.968  INFO 17344 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 14:20:26.467  INFO 17344 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 14:48:35.141  INFO 17344 --- [RMI TCP Connection(340)-127.0.0.1] inMXBeanRegistrar$SpringApplicationAdmin : Application shutdown requested.
+2023-10-10 14:48:35.494  INFO 17344 --- [RMI TCP Connection(340)-127.0.0.1] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 14:48:35.517  INFO 17344 --- [RMI TCP Connection(340)-127.0.0.1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 14:48:35.630  WARN 17344 --- [RMI TCP Connection(340)-127.0.0.1] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-24] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 15:07:22.173  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 15:07:22.195  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 15:07:22.327  INFO 2312 --- [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\Administrator\.m2\repository\xalan\xalan\2.7.2\xalan-2.7.2.jar referenced one or more files that do not exist: file:/C:/Users/Administrator/.m2/repository/xalan/xalan/2.7.2/xercesImpl.jar,file:/C:/Users/Administrator/.m2/repository/xalan/xalan/2.7.2/xml-apis.jar,file:/C:/Users/Administrator/.m2/repository/xalan/xalan/2.7.2/serializer.jar
+2023-10-10 15:07:22.327  INFO 2312 --- [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\Administrator\.m2\repository\xalan\serializer\2.7.2\serializer-2.7.2.jar referenced one or more files that do not exist: file:/C:/Users/Administrator/.m2/repository/xalan/serializer/2.7.2/xml-apis.jar
+2023-10-10 15:07:22.327  INFO 2312 --- [restartedMain] o.s.b.devtools.restart.ChangeableUrls    : The Class-Path manifest attribute in C:\Users\Administrator\.m2\repository\com\sun\xml\bind\jaxb-impl\2.2.3-1\jaxb-impl-2.2.3-1.jar referenced one or more files that do not exist: file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/jaxb-api.jar,file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/activation.jar,file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/jsr173_1.0_api.jar,file:/C:/Users/Administrator/.m2/repository/com/sun/xml/bind/jaxb-impl/2.2.3-1/jaxb1-impl.jar
+2023-10-10 15:07:22.328  INFO 2312 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2023-10-10 15:07:22.329  INFO 2312 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2023-10-10 15:07:24.926  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 15:07:24.954  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 15:07:24.955  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 15:07:25.139  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 15:07:25.139  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2809 ms
+2023-10-10 15:07:26.346  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 15:07:26.430  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 15:07:26.449  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 5.291 seconds (JVM running for 8.354)
+2023-10-10 15:07:55.982  INFO 2312 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 15:51:08.936  INFO 2312 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 15:51:09.379  INFO 2312 --- [Thread-7] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 15:51:09.414  INFO 2312 --- [Thread-7] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 15:51:09.688  WARN 2312 --- [Thread-7] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [Batik CleanerThread] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ java.lang.Object.wait(Native Method)
+ java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:143)
+ java.lang.ref.ReferenceQueue.remove(ReferenceQueue.java:164)
+ org.apache.batik.util.CleanerThread.run(CleanerThread.java:106)
+2023-10-10 15:51:11.275  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 15:51:11.276  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 15:51:12.241  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 15:51:12.242  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 15:51:12.243  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 15:51:12.265  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 15:51:12.265  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 983 ms
+2023-10-10 15:51:12.539  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 15:51:12.561  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 15:51:12.577  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.413 seconds (JVM running for 1568.698)
+2023-10-10 15:51:12.585  INFO 2312 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 15:52:08.922  INFO 2312 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 15:54:49.237  INFO 2312 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 15:54:49.309  INFO 2312 --- [Thread-15] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 15:54:49.311  INFO 2312 --- [Thread-15] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 15:54:49.320  WARN 2312 --- [Thread-15] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-3] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 15:54:49.565  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 15:54:49.566  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 15:54:50.140  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 15:54:50.142  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 15:54:50.142  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 15:54:50.164  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 15:54:50.164  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 593 ms
+2023-10-10 15:54:50.363  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 15:54:50.379  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 15:54:50.394  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.884 seconds (JVM running for 1786.515)
+2023-10-10 15:54:50.400  INFO 2312 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 15:55:09.872  INFO 2312 --- [http-nio-8080-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 16:09:29.254  INFO 2312 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 16:09:29.527  INFO 2312 --- [Thread-23] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 16:09:29.545  INFO 2312 --- [Thread-23] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 16:09:29.626  WARN 2312 --- [Thread-23] o.a.c.loader.WebappClassLoaderBase       : The web application [ROOT] appears to have started a thread named [logback-5] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:
+ sun.misc.Unsafe.park(Native Method)
+ java.util.concurrent.locks.LockSupport.park(LockSupport.java:175)
+ java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.await(AbstractQueuedSynchronizer.java:2039)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:1081)
+ java.util.concurrent.ScheduledThreadPoolExecutor$DelayedWorkQueue.take(ScheduledThreadPoolExecutor.java:809)
+ java.util.concurrent.ThreadPoolExecutor.getTask(ThreadPoolExecutor.java:1074)
+ java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1134)
+ java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+ java.lang.Thread.run(Thread.java:748)
+2023-10-10 16:09:31.550  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 16:09:31.551  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 16:09:32.400  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 16:09:32.401  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 16:09:32.403  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 16:09:32.422  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 16:09:32.423  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 865 ms
+2023-10-10 16:09:32.667  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 16:09:32.686  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 16:09:32.712  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 1.267 seconds (JVM running for 2668.833)
+2023-10-10 16:09:32.722  INFO 2312 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 16:09:49.941  INFO 2312 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 16:11:26.394  INFO 2312 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 20 class path changes (0 additions, 0 deletions, 20 modifications)
+2023-10-10 16:11:26.483  INFO 2312 --- [Thread-31] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 16:11:26.491  INFO 2312 --- [Thread-31] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 16:11:26.848  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 16:11:26.848  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 16:11:27.349  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 16:11:27.350  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 16:11:27.351  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 16:11:27.368  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 16:11:27.368  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 515 ms
+2023-10-10 16:11:27.559  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 16:11:27.583  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 16:11:27.595  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.817 seconds (JVM running for 2783.716)
+2023-10-10 16:11:27.605  INFO 2312 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 16:11:33.322  INFO 2312 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2023-10-10 16:24:37.388  INFO 2312 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2023-10-10 16:24:37.532  INFO 2312 --- [Thread-39] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 16:24:37.536  INFO 2312 --- [Thread-39] o.a.c.c.C.[Tomcat].[localhost].[/]       : Destroying Spring FrameworkServlet 'dispatcherServlet'
+2023-10-10 16:24:37.939  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 16:24:37.940  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 16:24:38.322  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 16:24:38.323  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 16:24:38.323  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 16:24:38.333  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 16:24:38.333  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 388 ms
+2023-10-10 16:24:38.423  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 16:24:38.430  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 16:24:38.438  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.55 seconds (JVM running for 3574.56)
+2023-10-10 16:24:38.442  INFO 2312 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 16:25:39.081  INFO 2312 --- [File Watcher] rtingClassPathChangeChangedEventListener : Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2023-10-10 16:25:39.212  INFO 2312 --- [Thread-45] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2023-10-10 16:25:39.480  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Starting PDFGeneratorApplication using Java 1.8.0_144 on MCFN with PID 2312 (C:\workspace\PdfGenerator\target\classes started by Administrator in C:\workspace\PdfGenerator)
+2023-10-10 16:25:39.480  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : No active profile set, falling back to 1 default profile: "default"
+2023-10-10 16:25:40.057  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2023-10-10 16:25:40.059  INFO 2312 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2023-10-10 16:25:40.059  INFO 2312 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.71]
+2023-10-10 16:25:40.076  INFO 2312 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2023-10-10 16:25:40.076  INFO 2312 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 584 ms
+2023-10-10 16:25:40.313  INFO 2312 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2023-10-10 16:25:40.327  INFO 2312 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2023-10-10 16:25:40.336  INFO 2312 --- [restartedMain] c.dataserve.pdf.PDFGeneratorApplication  : Started PDFGeneratorApplication in 0.923 seconds (JVM running for 3636.458)
+2023-10-10 16:25:40.339  INFO 2312 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2023-10-10 16:25:59.890  INFO 2312 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'

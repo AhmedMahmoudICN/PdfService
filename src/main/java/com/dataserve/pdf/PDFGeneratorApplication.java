@@ -1,13 +1,13 @@
-package com.dataserve.barcode;
+package com.dataserve.pdf;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class BarcodeGeneratorApplication {
+public class PDFGeneratorApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(BarcodeGeneratorApplication.class, args);
+		SpringApplication.run(PDFGeneratorApplication.class, args);
 	}
 
 }

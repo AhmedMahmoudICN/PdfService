@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.11.0.final using JasperReports Library version 6.11.0-0c4056ccaa4d25a5a8c45672d2f764ea3498bebb  -->
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Barcode" pageWidth="184" pageHeight="110" columnWidth="184" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="66aa8fed-8baf-45db-ab10-a99e4d081ad2">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Empty Rows"/>
-	<parameter name="serial" class="java.lang.String" isForPrompting="false"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TestDataAdapter.jrdax"/>
+	<parameter name="serial" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -17,11 +17,8 @@
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<componentElement>
-				<reportElement x="11" y="40" width="160" height="41" uuid="9c76c4e2-d688-42b9-a22c-6ff96f58bc93">
-					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
-					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
-				</reportElement>
-				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" textPosition="bottom" verticalQuietZone="0.0">
+				<reportElement x="30" y="40" width="130" height="30" uuid="94d791ba-475f-405a-b1a2-0da6fd3ac374"/>
+				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" textPosition="bottom">
 					<jr:codeExpression><![CDATA[$P{serial}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
