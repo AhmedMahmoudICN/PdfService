@@ -62,11 +62,10 @@ public class PdfGeneratorService {
 			Integer actionTypeId, 
 			Date fromDate, 
 			Date toDate, 
-			Integer userId, 
 			Integer departmentId, 
 			String currentUserId) throws Exception {
 		try (InputStream report = getClass().getClassLoader().getResourceAsStream(STORAGE_REPORT_NAME);) {
-			List<HashMap<String, Object>> storageData = generateStorageAuditData(unitTypeId, actionTypeId, fromDate, toDate, userId, departmentId);
+			List<HashMap<String, Object>> storageData = generateStorageAuditData(unitTypeId, actionTypeId, fromDate, toDate, currentUserId, departmentId);
 			JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(storageData);
 			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
 			return export(print);
@@ -116,9 +115,9 @@ public class PdfGeneratorService {
 		}
 	}
 
-	private List<HashMap<String, Object>> generateStorageAuditData(Integer unitTypeId, Integer actionTypeId, Date fromDate, Date toDate, Integer userId, Integer departmentId) throws Exception {
+	private List<HashMap<String, Object>> generateStorageAuditData(Integer unitTypeId, Integer actionTypeId, Date fromDate, Date toDate, String currentUserId, Integer departmentId) throws Exception {
 		try (ReportsDAO dao = new ReportsDAO();) {
-			Set<StorageReportDto> storageAudits = dao.fetchAllStorageAuditLogs(unitTypeId, actionTypeId, fromDate, toDate, userId, departmentId);
+			Set<StorageReportDto> storageAudits = dao.fetchAllStorageAuditLogs(unitTypeId, actionTypeId, fromDate, toDate, currentUserId, departmentId);
 			ArrayList<HashMap<String, Object>> list = new ArrayList<HashMap<String, Object>>();
 			for (StorageReportDto tempData : storageAudits) {
 				HashMap<String, Object> data = new HashMap<String, Object>();

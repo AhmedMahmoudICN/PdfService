@@ -77,15 +77,26 @@ public class PdfController {
 			@RequestParam(required = false) String departmentDisplayName,
 			@RequestParam(required = false) String fromDate,
 			@RequestParam(required = false) String toDate,
-			@RequestParam(required = false) String requestingUserName,
-			@RequestParam(required = false) String requestingUserDisplayName,
-			@RequestParam(required = false) Integer requestedForUserId,
-			@RequestParam(required = false) String requestedForDisplayName){		
+			@RequestParam(required = false) String reportUserId,
+			@RequestParam(required = false) String reportUserDisplayName){
 		try {
-			Date from = new Date(new SimpleDateFormat("d/m/yyyy").parse(fromDate).getTime());
-			Date to = new Date(new SimpleDateFormat("d/m/yyyy").parse(toDate).getTime());
-			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
-			byte[] result = service.generateStorageReport(params, unitTypeId, actionTypeId, from, to, requestedForUserId, departmentId, requestingUserName);
+			Date from = null;
+			if (fromDate != null) {
+				from = new Date(new SimpleDateFormat("d/m/yyyy").parse(fromDate).getTime());
+			}
+			
+			Date to = null;
+			if (toDate != null) {
+				to = new Date(new SimpleDateFormat("d/m/yyyy").parse(toDate).getTime());
+			}
+			
+			String requestedForDisplayName = "";
+			if (departmentDisplayName == null || "".trim().equals(departmentDisplayName)) {
+				requestedForDisplayName = reportUserDisplayName;
+			}
+			
+			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, reportUserDisplayName, requestedForDisplayName);
+			byte[] result = service.generateStorageReport(params, unitTypeId, actionTypeId, from, to, departmentId, reportUserId);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
 			logger.error("Error generating storage report", e);
