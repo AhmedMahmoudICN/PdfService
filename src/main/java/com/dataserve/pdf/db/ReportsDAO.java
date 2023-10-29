@@ -99,7 +99,7 @@ public class ReportsDAO extends AbstractDAO {
 		return fetchAllPrintAuditLogs(null, null, null, null, null);
 	}
 	
-	public Set<PrintReportDto> fetchAllPrintAuditLogs(Integer unitTypeId , Date fromDate, Date toDate ,Integer userId , Integer departmentId) throws Exception {
+	public Set<PrintReportDto> fetchAllPrintAuditLogs(Integer unitTypeId , Date fromDate, Date toDate ,String requestedForUserId , Integer departmentId) throws Exception {
 		Set<PrintReportDto> printAuditLogs = new LinkedHashSet<PrintReportDto>();
 		
 		Timestamp fromDateSql = null;
@@ -109,7 +109,7 @@ public class ReportsDAO extends AbstractDAO {
 		if (toDate != null)  toDateSql = new java.sql.Timestamp(toDate.getTime());
 		
 		try {						
-			stmt = con.prepareStatement(getAuditReportQuery(unitTypeId, fromDateSql, toDateSql, userId, departmentId));
+			stmt = con.prepareStatement(getAuditReportQuery(unitTypeId, fromDateSql, toDateSql, requestedForUserId, departmentId));
 
 			rs = stmt.executeQuery();
 			while (rs.next()) {
@@ -242,7 +242,7 @@ public class ReportsDAO extends AbstractDAO {
 		return sb.toString();
 	}
 	
-	private String getAuditReportQuery(Integer unitTypeId , Date fromDate, Date toDate, Integer userId , Integer departmentId){
+	private String getAuditReportQuery(Integer unitTypeId , Date fromDate, Date toDate, String requestedForUserId , Integer departmentId){
 		StringBuilder sb = new StringBuilder(1500);
 		sb.append("SELECT PA.PRINTED_UNIT_TYPE_ID PRINTED_UNIT_TYPE_ID,\n");
 		sb.append("MAX(PA.TRANSACTION_DATE) TRANSACTION_DATE,\n");
@@ -274,7 +274,7 @@ public class ReportsDAO extends AbstractDAO {
 		if (unitTypeId != null){ conditions.add("PA.PRINTED_UNIT_TYPE_ID = " + unitTypeId);}
 		if (fromDate != null){ conditions.add("CAST(PA.TRANSACTION_DATE AS DATE) >= CAST('" + fromDate+ "' AS DATE)");}
 		if (toDate!= null) { conditions.add("CAST(PA.TRANSACTION_DATE AS DATE) <= CAST('" + toDate+ "' AS DATE)");}	
-		if (userId != null){ conditions.add("USERS.USER_ID = " + userId);}	
+		if (requestedForUserId != null){ conditions.add("USERS.UsernameLDAP = '" + requestedForUserId + "'");}	
 		if (departmentId != null) {
 			conditions.add("USERS.DEPARTMENT_ID = " + departmentId.toString().replace(".", "").replace(",", ""));
 		}

@@ -81,11 +81,11 @@ public class PdfGeneratorService {
 			Integer unitTypeId, 
 			Date fromDate, 
 			Date toDate, 
-			Integer userId, 
+			String requestedForUserId, 
 			Integer departmentId, 
 			String currentUserId) throws Exception {
 		try (InputStream report = getClass().getClassLoader().getResourceAsStream(PRINT_BARCODE_REPORT_NAME);) {
-			List<HashMap<String, Object>> data = generatePrintAuditData(unitTypeId, fromDate, toDate, userId, departmentId);
+			List<HashMap<String, Object>> data = generatePrintAuditData(unitTypeId, fromDate, toDate, requestedForUserId, departmentId);
 			JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(data);
 			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
 			return export(print);
@@ -96,9 +96,9 @@ public class PdfGeneratorService {
 		}
 	}
 
-	private List<HashMap<String, Object>> generatePrintAuditData(Integer unitTypeId, Date fromDate, Date toDate, Integer userId, Integer departmentId) throws Exception {
+	private List<HashMap<String, Object>> generatePrintAuditData(Integer unitTypeId, Date fromDate, Date toDate, String requestedForUserId, Integer departmentId) throws Exception {
 		try (ReportsDAO dao = new ReportsDAO();) {
-			Set<PrintReportDto> printReportBeans = dao.fetchAllPrintAuditLogs(unitTypeId, fromDate, toDate, userId, departmentId);
+			Set<PrintReportDto> printReportBeans = dao.fetchAllPrintAuditLogs(unitTypeId, fromDate, toDate, requestedForUserId, departmentId);
 			List<HashMap<String, Object>> list = new ArrayList<HashMap<String, Object>>();
 			for (PrintReportDto tempData : printReportBeans) {
 				HashMap<String, Object> data = new HashMap<String, Object>();

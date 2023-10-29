@@ -58,8 +58,8 @@ public class PdfController {
 			@RequestParam(required = false) Integer requestedForUserId,
 			@RequestParam(required = false) String requestedForDisplayName){		
 		try {
-			Date from = new Date(new SimpleDateFormat("d/m/yyyy").parse(fromDate).getTime());
-			Date to = new Date(new SimpleDateFormat("d/m/yyyy").parse(toDate).getTime());
+			Date from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
+			Date to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
 			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
 			byte[] result = service.generateDepartmentReport(params, departmentId, requestingUserName, requestedForUserId);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
@@ -82,12 +82,12 @@ public class PdfController {
 		try {
 			Date from = null;
 			if (fromDate != null) {
-				from = new Date(new SimpleDateFormat("d/m/yyyy").parse(fromDate).getTime());
+				from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
 			}
 			
 			Date to = null;
 			if (toDate != null) {
-				to = new Date(new SimpleDateFormat("d/m/yyyy").parse(toDate).getTime());
+				to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
 			}
 			
 			String requestedForDisplayName = "";
@@ -113,11 +113,19 @@ public class PdfController {
 			@RequestParam(required = false) String toDate,
 			@RequestParam(required = false) String requestingUserName,
 			@RequestParam(required = false) String requestingUserDisplayName,
-			@RequestParam(required = false) Integer requestedForUserId,
+			@RequestParam(required = false) String requestedForUserId,
 			@RequestParam(required = false) String requestedForDisplayName){		
 		try {
-			Date from = new Date(new SimpleDateFormat("d/m/yyyy").parse(fromDate).getTime());
-			Date to = new Date(new SimpleDateFormat("d/m/yyyy").parse(toDate).getTime());
+			Date from = null;
+			if (fromDate != null) {
+				from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
+			}
+			
+			Date to = null;
+			if (toDate != null) {
+				to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
+			}
+			
 			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
 			byte[] result = service.generatePrintBarcodeReport(params, unitTypeId, from, to, requestedForUserId, departmentId, requestingUserName);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
