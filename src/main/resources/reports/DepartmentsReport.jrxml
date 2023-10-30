@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.11.0.final using JasperReports Library version 6.11.0-0c4056ccaa4d25a5a8c45672d2f764ea3498bebb  -->
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="DepartmentsReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1717b450-7a23-4d6a-a518-0397baf91e79">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bean Data Adapter "/>
 	<parameter name="P_PrintedBy" class="java.lang.String" isForPrompting="false"/>
@@ -91,9 +91,9 @@
 	<group name="الادارة">
 		<groupExpression><![CDATA[$F{departmentCode}]]></groupExpression>
 		<groupHeader>
-			<band height="20">
+			<band height="38">
 				<textField>
-					<reportElement x="413" y="1" width="30" height="19" uuid="79b3d078-96e8-4508-87d0-a2bf9d0192d6">
+					<reportElement x="413" y="10" width="30" height="19" uuid="79b3d078-96e8-4508-87d0-a2bf9d0192d6">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d0621a5a-6b0f-43ae-a354-b7e9b538b5cf"/>
 					</reportElement>
 					<box>
@@ -108,7 +108,7 @@
 					<textFieldExpression><![CDATA[$F{departmentCode}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement mode="Opaque" x="443" y="1" width="111" height="19" backcolor="#CCCCCC" uuid="2d006dba-bbd7-46c2-8dc6-075d30b13ebd">
+					<reportElement mode="Opaque" x="443" y="10" width="111" height="19" backcolor="#CCCCCC" uuid="2d006dba-bbd7-46c2-8dc6-075d30b13ebd">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
 					</reportElement>
 					<box padding="1">
@@ -123,7 +123,7 @@
 					<text><![CDATA[الادارة]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="1" y="1" width="412" height="19" uuid="fdc76760-33dc-46b7-b2f0-105afa5de6f5">
+					<reportElement x="1" y="10" width="412" height="19" uuid="fdc76760-33dc-46b7-b2f0-105afa5de6f5">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
 					</reportElement>
 					<box rightPadding="1">
@@ -475,7 +475,7 @@
 			</textField>
 			<staticText>
 				<reportElement key="staticText-6" x="-1" y="0" width="170" height="24" uuid="0042f705-e324-44e3-8be4-607a990a443e"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
+				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans" size="12" isBold="false" isItalic="false"/>
 				</textElement>
 				<text><![CDATA[نظام الأرشفة]]></text>
@@ -516,7 +516,7 @@
 				<reportElement x="222" y="0" width="81" height="19" uuid="61be5f72-be34-4e2b-8de6-9fb18ab684ab">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
 				</reportElement>
-				<box>
+				<box bottomPadding="1" rightPadding="1">
 					<pen lineStyle="Dotted"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -528,7 +528,7 @@
 				<reportElement x="144" y="0" width="78" height="19" uuid="5c688a16-5a52-499c-ab98-a2aa2b3572d0">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="007b06b0-178c-4449-b186-a8cb5a106a50"/>
 				</reportElement>
-				<box>
+				<box bottomPadding="1" rightPadding="1">
 					<pen lineStyle="Dotted"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -540,7 +540,7 @@
 				<reportElement x="74" y="0" width="70" height="19" uuid="a3043c88-14e6-4c20-997b-c321954dcd74">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1d44923b-72ea-4dbe-a6ce-371b3138713d"/>
 				</reportElement>
-				<box>
+				<box bottomPadding="1" rightPadding="1">
 					<pen lineStyle="Dotted"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -552,7 +552,7 @@
 				<reportElement x="1" y="0" width="73" height="19" uuid="82fcd77d-83b8-4c40-b83d-e8b7425cb068">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1efd92c3-0f5a-460b-8ad8-34fcb133472d"/>
 				</reportElement>
-				<box>
+				<box leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineStyle="Dotted"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
