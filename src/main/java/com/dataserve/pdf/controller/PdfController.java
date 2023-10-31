@@ -58,10 +58,18 @@ public class PdfController {
 			@RequestParam(required = false) Integer requestedForUserId,
 			@RequestParam(required = false) String requestedForDisplayName){		
 		try {
-			Date from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
-			Date to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
+			Date from = null;
+			if (fromDate != null) {
+				from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
+			}
+			
+			Date to = null;
+			if (toDate != null) {
+				to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
+			}
+			
 			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
-			byte[] result = service.generateDepartmentReport(params, departmentId, requestingUserName, requestedForUserId);
+			byte[] result = service.generateDepartmentReport(params, departmentId, requestingUserName, requestedForUserId, from, to);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
 			logger.error("Error generating departments report", e);

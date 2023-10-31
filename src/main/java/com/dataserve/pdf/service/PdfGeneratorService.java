@@ -44,10 +44,16 @@ public class PdfGeneratorService {
 		}
 	}
 	
-	public byte[] generateDepartmentReport(Map<String, Object> parameters, Integer departmentId, String requestingUserName, Integer requestedForUserId) throws Exception {
+	public byte[] generateDepartmentReport(
+			Map<String, Object> parameters, 
+			Integer departmentId, 
+			String requestingUserName, 
+			Integer requestedForUserId,
+			Date fromDate,
+			Date toDate) throws Exception {
 		JRBeanCollectionDataSource beanColDataSource = null;
 		try (ReportsDAO dao = new ReportsDAO(); InputStream report = getClass().getClassLoader().getResourceAsStream(DEPARTMENT_REPORT_NAME)) {
-			List<DepartmentsReportDto> data = dao.fetchDepartmentReportData(departmentId);
+			List<DepartmentsReportDto> data = dao.fetchDepartmentReportData(departmentId, requestedForUserId, fromDate, toDate);
 			beanColDataSource = new JRBeanCollectionDataSource(data);
 			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
 			return export(print);

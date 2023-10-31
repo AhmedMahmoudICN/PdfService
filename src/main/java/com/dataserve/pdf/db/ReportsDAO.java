@@ -19,52 +19,21 @@ public class ReportsDAO extends AbstractDAO {
 		super();
 	}
 	
-	public List<DepartmentsReportDto> fetchDepartmentReportData(Integer departmentId) throws Exception {
-		StringBuilder sql = new StringBuilder(800);
-		sql.append("SELECT DEPT.DEPT_CODE DEPT_CODE, ");
-		sql.append("DEPT.DEPT_ID DEPT_ID, DEPT.DEPT_AR_NAME DEPT_NAME, DEPT.DEPT_EN_NAME DEPT_NAME_EN, ");
-		sql.append("CENTER.CENTER_ID CENTER_ID, CENTER.NAME_AR CENTER_NAME, CENTER.NAME_EN CENTER_NAME_EN, ");
-		sql.append("INV.INVENTORY_ID INV_ID, INV.NAME_AR INV_NAME, INV.NAME_EN INV_NAME_EN, ");
-		sql.append("LINE.LINE_ID LINE_ID, LINE.NAME_AR LINE_NAME, LINE.NAME_EN LINE_NAME_EN, ");
-		sql.append("SHELF.SHELF_ID SHELF_ID, SHELF.NAME_AR SHELF_NAME, SHELF.NAME_EN SHELF_NAME_EN ,");
-		sql.append("BOX.BOX_ID BOX_ID, BOX.NAME_AR BOX_NAME, BOX.NAME_EN BOX_NAME_EN ");
-		sql.append("FROM DEPARTMENTS DEPT ");
-		sql.append("JOIN STORAGE_CENTER CENTER ON (DEPT.DEPT_ID = CENTER.DEPT_ID) ");
-		sql.append("JOIN INVENTORY INV ON (CENTER.CENTER_ID = INV.CENTER_ID) ");
-		sql.append("JOIN LINE LINE ON (INV.INVENTORY_ID = LINE.INVENTORY_ID) ");
-		sql.append("JOIN SHELF SHELF ON (LINE.LINE_ID = SHELF.LINE_ID) ");
-		sql.append("JOIN BOX BOX ON (SHELF.SHELF_ID = BOX.SHELF_ID) ");
-		sql.append("WHERE DEPT.DEPT_ID " + (departmentId == null ? " IS NOT NULL" : " = ?"));	
+	public List<DepartmentsReportDto> fetchDepartmentReportData(Integer departmentId, Integer requestedForUserId, Date fromDate, Date toDate) throws Exception {
+		String sql = getDepartmentReportQuery(departmentId, fromDate, toDate, requestedForUserId);
 		
 		try {
 			stmt = con.prepareStatement(sql.toString());
-			if (departmentId != null) {
-				stmt.setInt(1, departmentId);
-			}
-			
 			rs = stmt.executeQuery();
 			List<DepartmentsReportDto> result = new ArrayList<DepartmentsReportDto>();
 			while (rs.next()) {
 				DepartmentsReportDto bean = new DepartmentsReportDto();
-				bean.setDepartmentId(rs.getInt("DEPT_ID"));
-				bean.setDepartmentCode(rs.getString("DEPT_CODE"));
-				bean.setDepartmentName(rs.getNString("DEPT_NAME"));
-				bean.setDepartmentNameEn(rs.getNString("DEPT_NAME_EN"));
-				bean.setStorageCenterId(rs.getInt("CENTER_ID"));
-				bean.setStorageCenterName(rs.getNString("CENTER_NAME"));
-				bean.setStorageCenterNameEn(rs.getNString("CENTER_NAME_EN"));
-				bean.setInventoryId(rs.getInt("INV_ID"));
-				bean.setInventoryName(rs.getNString("INV_NAME"));
-				bean.setInventoryNameEn(rs.getNString("INV_NAME_EN"));
-				bean.setLineId(rs.getInt("LINE_ID"));
-				bean.setLineName(rs.getNString("LINE_NAME"));
-				bean.setLineNameEn(rs.getNString("LINE_NAME_EN"));
-				bean.setShelfId(rs.getInt("SHELF_ID"));
-				bean.setShelfName(rs.getNString("SHELF_NAME"));
-				bean.setShelfNameEn(rs.getNString("SHELF_NAME_EN"));
-				bean.setBoxId(rs.getInt("BOX_ID"));
-				bean.setBoxName(rs.getNString("BOX_NAME"));
-				bean.setBoxNameEn(rs.getNString("BOX_NAME_EN"));
+				bean.setClassName(rs.getString("CLASS_NAME"));
+				bean.setDepartmentName(rs.getString("DEPT_NAME"));
+				bean.setStorageCenterName(rs.getString("CENTER_NAME"));
+				bean.setUserName(rs.getString("USER_NAME"));
+				bean.setNumberOfFiles(rs.getInt("NUM_OF_FILES"));
+				bean.setNumberOfPages(rs.getInt("NUM_OF_PAGES"));
 				result.add(bean);
 			}
 			return result;
@@ -303,6 +272,43 @@ public class ReportsDAO extends AbstractDAO {
 		sb.append("FOL.SERIAL;");
 		
 		return sb.toString();
+	}
+	
+	private String getDepartmentReportQuery(Integer departmentId , Date fromDate, Date toDate, Integer requestedForUserId){
+		StringBuilder sql = new StringBuilder(800);
+		sql.append("SELECT DEPT.DEPT_AR_NAME DEPT_NAME, ");
+		sql.append("CENTER.NAME_AR CENTER_NAME, ");
+		sql.append("CLASSES.CLASS_AR_NAME CLASS_NAME, ");
+		sql.append("USERS.UserArname USER_NAME, ");
+		sql.append("COUNT(FILES.FILE_ID) NUM_OF_FILES, ");
+		sql.append("ISNULL(SUM(NO_PAGES), 0) NUM_OF_PAGES ");
+		sql.append("FROM DEPARTMENTS DEPT ");
+		sql.append("LEFT JOIN STORAGE_CENTER CENTER ON (DEPT.DEPT_ID = CENTER.DEPT_ID) ");
+		sql.append("LEFT JOIN FOLDER FOLDER ON (CENTER.CENTER_ID = FOLDER.CENTER_ID) ");
+		sql.append("LEFT JOIN DMS_FILES FILES ON (FOLDER.FOLDER_ID = FILES.FOLDER_ID) ");
+		sql.append("LEFT JOIN USERS USERS ON (FILES.USER_ID = USERS.USER_ID) ");
+		sql.append("JOIN CLASSIFICTIONS CLASSES ON (FILES.DOCUMENT_CLASS = CLASSES.SYMPOLIC_NAME) ");		
+		
+		List<String> conditions = new ArrayList<String>();
+		
+		if (departmentId != null){ conditions.add("DEPT.DEPT_ID = " + departmentId + " ");}
+		if (requestedForUserId != null){ conditions.add("USERS.USER_ID = " + requestedForUserId + " ");}	
+		if (fromDate != null){ conditions.add("CAST(FILES.CREATED_DATE AS DATE) >= CAST('" + fromDate+ "' AS DATE) ");}
+		if (toDate!= null) { conditions.add("CAST(FILES.CREATED_DATE AS DATE) <= CAST('" + toDate+ "' AS DATE) ");}	
+		
+		if (conditions.size() > 0) {
+			sql.append("WHERE ");
+			for (int i = 0; i < conditions.size(); i++) {
+				sql.append(conditions.get(i) + "\n");
+				if (i != conditions.size() - 1) {
+					sql.append("AND ");
+				}
+			}
+		}
+		
+		sql.append("\nGROUP BY DEPT.DEPT_AR_NAME, CENTER.NAME_AR, CLASSES.CLASS_AR_NAME, USERS.UserArname");
+		sql.append("\nORDER BY DEPT.DEPT_AR_NAME, CENTER.NAME_AR, USERS.UserArname, CLASSES.CLASS_AR_NAME");
+		return sql.toString();
 	}
 
 }
