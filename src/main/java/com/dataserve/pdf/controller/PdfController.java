@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import com.dataserve.pdf.service.PdfGeneratorService;
+import com.google.gson.Gson;
 
 @Controller
 public class PdfController {
@@ -40,6 +41,24 @@ public class PdfController {
 		
 		try {
 			byte[] result = service.generateBarcode(serial);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			logger.error("Error generating barcode from provided input", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	@PostMapping(path = "/generateBarcodes", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateBarcodes(@RequestParam(required = false) String serials) {
+		if (serials == null || serials.trim().equals("")) {
+			logger.error("Invalid serials " + serials);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.BAD_REQUEST);
+		}
+		
+		try {
+			Gson gson = new Gson();
+			String[] serialsArray = gson.fromJson(serials, String[].class);
+			byte[] result = service.generateBarcodes(serialsArray);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
 			logger.error("Error generating barcode from provided input", e);

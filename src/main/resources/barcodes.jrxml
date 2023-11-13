@@ -2,10 +2,10 @@
 <!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Barcode" pageWidth="184" pageHeight="110" columnWidth="184" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="66aa8fed-8baf-45db-ab10-a99e4d081ad2">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TestDataAdapter.jrdax"/>
-	<parameter name="serial" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
+	<field name="serial" class="java.lang.String"/>
 	<variable name="value" class="java.lang.String">
 		<variableExpression><![CDATA[$P{serial}]]></variableExpression>
 	</variable>
@@ -19,7 +19,7 @@
 			<componentElement>
 				<reportElement x="30" y="40" width="130" height="30" uuid="94d791ba-475f-405a-b1a2-0da6fd3ac374"/>
 				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" textPosition="bottom">
-					<jr:codeExpression><![CDATA[$P{serial}]]></jr:codeExpression>
+					<jr:codeExpression><![CDATA[$F{serial}]]></jr:codeExpression>
 				</jr:Code128>
 			</componentElement>
 		</band>

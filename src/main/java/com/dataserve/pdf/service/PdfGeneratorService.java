@@ -4,6 +4,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.sql.Date;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,6 +13,7 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 
 import com.dataserve.pdf.db.ReportsDAO;
+import com.dataserve.pdf.dto.BarcodeDto;
 import com.dataserve.pdf.dto.DepartmentsReportDto;
 import com.dataserve.pdf.dto.PrintReportDto;
 import com.dataserve.pdf.dto.StorageReportDto;
@@ -31,7 +33,8 @@ public class PdfGeneratorService {
 	private static final String DEPARTMENT_REPORT_NAME = "reports/DepartmentsReport.jasper";
 	private static final String PRINT_BARCODE_REPORT_NAME = "reports/PrintAuditReport.jasper";
 	private static final String STORAGE_REPORT_NAME = "reports/StorageAuditReport.jasper";
-	private static final String BARCODE_REPORT_NAME = "barcodes.jasper";
+	private static final String BARCODE_REPORT_NAME = "barcode.jasper";
+	private static final String MULTI_BARCODES_REPORT_NAME = "barcodeS.jasper";
 	
 	public byte[] generateBarcode(String serial) throws Exception {
 		try (InputStream report = getClass().getClassLoader().getResourceAsStream(BARCODE_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -148,6 +151,21 @@ public class PdfGeneratorService {
 		exporter.setExporterInput(new SimpleExporterInput(print));
 		exporter.exportReport();
 		return out.toByteArray();
+	}
+
+	public byte[] generateBarcodes(String[] serials) throws Exception {
+		try (InputStream report = getClass().getClassLoader().getResourceAsStream(MULTI_BARCODES_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+			Map<String, Object> parameters = new HashMap<String, Object>();
+			List<BarcodeDto> serialsList = new ArrayList<>();
+			for (String s : serials) {
+				serialsList.add(new BarcodeDto(s.substring(0, 3) + "-" + s.substring(3)));
+			}
+			JRBeanCollectionDataSource data = new JRBeanCollectionDataSource(serialsList);
+			JasperPrint print = JasperFillManager.fillReport(report, parameters, data);
+			return export(print);
+		} catch (Throwable e) {
+			throw new Exception("Error generating data for barcodes", e);
+		}
 	}
 
 }

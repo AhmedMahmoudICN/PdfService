@@ -1,0 +1,4 @@
+2023-11-09 11:38:12.003  INFO 11932 --- [server.startup : 2] com.dataserve.pdf.ServletInitializer     : Starting ServletInitializer using Java 1.8.0_301 on MCFN with PID 11932 (E:\IBM\WebSphere\AppServer\profiles\AppSrv01\installedApps\MCFNNode01Cell\PdfGenerator.ear\PdfGenerator-0.0.1-SNAPSHOT.war\WEB-INF\classes started by SYSTEM in E:\IBM\WebSphere\AppServer\profiles\AppSrv01)
+2023-11-09 11:38:12.030  INFO 11932 --- [server.startup : 2] com.dataserve.pdf.ServletInitializer     : No active profile set, falling back to 1 default profile: "default"
+2023-11-09 11:38:14.366  INFO 11932 --- [server.startup : 2] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2126 ms
+2023-11-09 11:38:16.271  INFO 11932 --- [server.startup : 2] com.dataserve.pdf.ServletInitializer     : Started ServletInitializer in 5.664 seconds (JVM running for 212.098)
