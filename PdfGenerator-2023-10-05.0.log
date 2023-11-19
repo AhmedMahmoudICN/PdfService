@@ -1,4 +1,0 @@
-2023-10-05 10:39:00.210  INFO 12192 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : Starting PDFGeneratorApplicationTests using Java 1.8.0_144 on MCFN with PID 12192 (started by Administrator in C:\workspace\PdfGenerator)
-2023-10-05 10:39:00.214 DEBUG 12192 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : Running with Spring Boot v2.7.9, Spring v5.3.25
-2023-10-05 10:39:00.217  INFO 12192 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : No active profile set, falling back to 1 default profile: "default"
-2023-10-05 10:39:04.734  INFO 12192 --- [main] c.d.pdf.PDFGeneratorApplicationTests     : Started PDFGeneratorApplicationTests in 5.684 seconds (JVM running for 8.429)

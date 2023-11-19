@@ -74,7 +74,7 @@ public class PdfController {
 			@RequestParam(required = false) String toDate,
 			@RequestParam(required = false) String requestingUserName,
 			@RequestParam(required = false) String requestingUserDisplayName,
-			@RequestParam(required = false) Integer requestedForUserId,
+			@RequestParam(required = false) String requestedForUserId,
 			@RequestParam(required = false) String requestedForDisplayName){		
 		try {
 			Date from = null;

@@ -7,6 +7,7 @@ import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import com.dataserve.pdf.dto.ArchiveFolderReportDto;
 import com.dataserve.pdf.dto.DepartmentsReportDto;
@@ -19,7 +20,7 @@ public class ReportsDAO extends AbstractDAO {
 		super();
 	}
 	
-	public List<DepartmentsReportDto> fetchDepartmentReportData(Integer departmentId, Integer requestedForUserId, Date fromDate, Date toDate) throws Exception {
+	public List<DepartmentsReportDto> fetchDepartmentReportData(Integer departmentId, String requestedForUserId, Date fromDate, Date toDate) throws Exception {
 		String sql = getDepartmentReportQuery(departmentId, fromDate, toDate, requestedForUserId);
 		
 		try {
@@ -274,7 +275,7 @@ public class ReportsDAO extends AbstractDAO {
 		return sb.toString();
 	}
 	
-	private String getDepartmentReportQuery(Integer departmentId , Date fromDate, Date toDate, Integer requestedForUserId){
+	private String getDepartmentReportQuery(Integer departmentId , Date fromDate, Date toDate, String requestedForUserId){
 		StringBuilder sql = new StringBuilder(800);
 		sql.append("SELECT DEPT.DEPT_AR_NAME DEPT_NAME, ");
 		sql.append("CENTER.NAME_AR CENTER_NAME, ");
@@ -292,7 +293,14 @@ public class ReportsDAO extends AbstractDAO {
 		List<String> conditions = new ArrayList<String>();
 		
 		if (departmentId != null){ conditions.add("DEPT.DEPT_ID = " + departmentId + " ");}
-		if (requestedForUserId != null){ conditions.add("USERS.USER_ID = " + requestedForUserId + " ");}	
+		if (requestedForUserId != null){
+			Pattern pattern = Pattern.compile("\\d+");
+			if (pattern.matcher(requestedForUserId).matches()) {
+				conditions.add("USERS.USER_ID = " + requestedForUserId + " ");
+			} else {
+				conditions.add("USERS.UsernameLDAP = '" + requestedForUserId + "' ");
+			}
+		}	
 		if (fromDate != null){ conditions.add("CAST(FILES.CREATED_DATE AS DATE) >= CAST('" + fromDate+ "' AS DATE) ");}
 		if (toDate!= null) { conditions.add("CAST(FILES.CREATED_DATE AS DATE) <= CAST('" + toDate+ "' AS DATE) ");}	
 		

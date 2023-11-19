@@ -4,7 +4,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.sql.Date;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +50,7 @@ public class PdfGeneratorService {
 			Map<String, Object> parameters, 
 			Integer departmentId, 
 			String requestingUserName, 
-			Integer requestedForUserId,
+			String requestedForUserId,
 			Date fromDate,
 			Date toDate) throws Exception {
 		JRBeanCollectionDataSource beanColDataSource = null;
