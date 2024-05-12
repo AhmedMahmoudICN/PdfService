@@ -3,6 +3,7 @@ package com.dataserve.pdf.controller;
 import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -16,7 +17,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.dataserve.pdf.service.DestroyReportPDFGenerator;
 import com.dataserve.pdf.service.PdfGeneratorService;
+import com.dataserve.pdf.service.TransferStatmentReportGenerator;
 import com.google.gson.Gson;
 
 @Controller
@@ -24,8 +27,14 @@ public class PdfController {
 	@Autowired
 	PdfGeneratorService service;
 	
-	@Value("${reports-logo-path}")
-	String logoPath;
+	@Autowired
+	TransferStatmentReportGenerator transferStatmentService;
+	
+	@Autowired
+	DestroyReportPDFGenerator destroyStatmentService;
+	
+//	@Value("${reports-logo-path}")
+//	String logoPath;
 	
 	@Value("${reports-site-name}")
 	String siteName;
@@ -188,10 +197,238 @@ public class PdfController {
 			params.put("reportEmployee", printedForUser);
 			params.put("P_PrintedBy", currentUser);
 			params.put("SITE_NAME", siteName);
-			params.put("logoPath", logoPath);
+//			params.put("logoPath", logoPath);
 			return params;
 		} catch (Exception e) {
 			throw new Exception("Error getting report parameters!", e);
+		}
+	}
+	
+	
+	/*
+	 * start physical archive destruction report
+	 */
+	/**
+	 * generate new archive center reception report
+	 * @param report
+	 * @param curretUserId
+	 * @param fileIds
+	 * @param statmentReportNo
+	 * @param statmentReportDate
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping(path = "/generateArchiveCenterTransferStatmentReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateArchiveCenterTransferStatmentReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) String fileIds,
+			@RequestParam(required = false) String  statmentReportNo,
+			@RequestParam(required = true) String  statmentReportDate,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			byte[] result = transferStatmentService.generateTransferStatmentReport(curretUserId, fileIds , statmentReportNo, statmentReportDate, report, localeObj);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print ArchiveCenterTransferStatmentReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	/**
+	 * generate  archive center reception report detail
+	 * @param report
+	 * @param curretUserId
+	 * @param statmentId
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping(path = "/generateArchiveCenterStatmentDetailReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateArchiveCenterStatmentDetailReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) Integer statmentId,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			report = "ArchiveCenterTransferStatmentReport";			
+			byte[] result = transferStatmentService.generateTransferStatmentDetailReport(curretUserId, statmentId  , report, localeObj );
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print ArchiveCenterStatmentDetailReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	
+	@PostMapping(path = "/generateArchiveCenterTransferdStatmentReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateArchiveCenterTransferdStatmentReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			byte[] result = transferStatmentService.generateTransferStatmentReport(curretUserId, "" , "", "", report, localeObj);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print ArchiveCenterTransferdStatmentReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	/**
+	 * generate  destruction details report detail
+	 * @param report
+	 * @param curretUserId
+	 * @param fileIds
+	 * @param statmentReportNo
+	 * @param statmentReportDate
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping(path = "/generateDestroyStatmentReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateDestroyStatmentReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) String fileIds,
+			@RequestParam(required = false) String  statmentReportNo,
+			@RequestParam(required = true) String  statmentReportDate,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			report = "ArchiveCenterTransferStatmentReport";			
+			byte[] result = destroyStatmentService.generateFilesDestroyStatmentReport(curretUserId, fileIds, statmentReportNo, statmentReportDate, localeObj);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print DestroyStatmentReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	/**
+	 * generate  destruction report detail
+	 * @param report
+	 * @param curretUserId
+	 * @param statmentId
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping(path = "/generateDestroyStatmentDetailReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateDestroyStatmentDetailReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) Integer statmentId,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			report = "ArchiveCenterTransferStatmentReport";			
+			byte[] result = destroyStatmentService.generateDestroyStatmentReport(curretUserId, statmentId , localeObj);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print DestroyStatmentDetailReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	/**
+	 * generate national center transfer statment report
+	 * @param report
+	 * @param curretUserId
+	 * @param fileIds
+	 * @param statmentReportNo
+	 * @param statmentReportDate
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping(path = "/generateNationalCenterTransferStatmentReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateNationalCenterTransferStatmentReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) String fileIds,
+			@RequestParam(required = false) String  statmentReportNo,
+			@RequestParam(required = true) String  statmentReportDate,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			byte[] result = transferStatmentService.generateTransferStatmentReport(curretUserId, fileIds , statmentReportNo, statmentReportDate, report, localeObj);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print ArchiveCenterTransferStatmentReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	/**
+	 * generate national center transfer statement  detail report
+	 * @param report
+	 * @param curretUserId
+	 * @param statmentId
+	 * @param locale
+	 * @return
+	 */
+	@PostMapping(path = "/generateNationalCenterTransferStatmentDetailReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateNationalCenterTransferStatmentDetailReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) Integer statmentId,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			report = "NationalCenterTransferStatmentReport";
+			byte[] result = transferStatmentService.generateTransferStatmentDetailReport(curretUserId, statmentId  , report, localeObj );
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print NationalCenterDetailReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
+	
+	@PostMapping(path = "/generateNationalCenterTransferdStatmentReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateNationalCenterTransferdStatmentReport(
+			@RequestParam(required = true) String report,
+			@RequestParam(required = true) String curretUserId,
+			@RequestParam(required = true) String locale){		
+		try {
+			Locale localeObj =  new Locale("en");
+			if(locale != null  && !locale.equalsIgnoreCase("") && !locale.equalsIgnoreCase("undefined"))
+				localeObj = new Locale(locale);
+			
+			byte[] result = transferStatmentService.generateTransferStatmentReport(curretUserId, "" , "", "", report, localeObj);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			e.printStackTrace();
+			logger.error("Error generating print generateNationalCenterTransferdStatmentReport report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 }
