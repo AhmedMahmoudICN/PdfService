@@ -599,20 +599,6 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{documentTitle}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="252" y="0" width="40" height="19" uuid="9e873593-66c3-47aa-9f8e-80e86efe6bc3">
-					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
-				</reportElement>
-				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans"/>
-				</textElement>
-			</textField>
 			<textField>
 				<reportElement x="276" y="0" width="40" height="19" uuid="244545de-7025-4206-9071-910dfba4b0e8">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
