@@ -14,7 +14,7 @@ import com.dataserve.pdf.dto.DmsStatementReportBean;
 import com.dataserve.pdf.dto.User;
 import com.dataserve.pdf.db.ConnectionManager;
 import com.dataserve.pdf.db.DatabaseException;
-import com.dataserve.pdf.util.DestructionConfigManager;
+import com.dataserve.pdf.util.DBConfigManager;
 import com.dataserve.pdf.util.DateUtil;
 
 public class DestructionReportDAO extends AbstractDAO{
@@ -105,11 +105,11 @@ public class DestructionReportDAO extends AbstractDAO{
 				file.setTempSavePeriodAllDeptSum(rs.getInt("temp_save_period_sum"));
 				
 				// use create date to calculate destruction process
-				if(DestructionConfigManager.useDestructionCreateDate()){
+				if(DBConfigManager.useDestructionCreateDate()){
 					file.setFileYearHijri(file.getCreateYearHijri());
 				}else{
 					// get custom property Date from audit property table
-					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getDestructionCustomProperty(), true);				
+					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getDestructionCustomProperty(), true);				
 					file.setFileYearHijri(customHijrYear+"");										
 				}				
 //				file.print();
@@ -242,11 +242,11 @@ public class DestructionReportDAO extends AbstractDAO{
 				file.setTempSavePeriodAllDeptSum(rs.getInt("temp_save_period_sum"));
 				
 				// use create date to calculate destruction process
-				if(DestructionConfigManager.useDestructionCreateDate()){
+				if(DBConfigManager.useDestructionCreateDate()){
 					file.setFileYearHijri(file.getCreateYearHijri());
 				}else{
 					// get custom property Date from audit property table
-					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getDestructionCustomProperty(), true);				
+					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getDestructionCustomProperty(), true);				
 					file.setFileYearHijri(customHijrYear+"");										
 				}				
 //				file.print();
@@ -326,12 +326,12 @@ public class DestructionReportDAO extends AbstractDAO{
 				file.setSavePeriod(rs.getInt("SAVE_PERIOD"));
 				
 				// use create date to calculate destruction process
-				if(DestructionConfigManager.useDestructionCreateDate()){
+				if(DBConfigManager.useDestructionCreateDate()){
 					file.setFileYearHijri(file.getCreateYearHijri());
 				}else{
 					// get custom property Date from audit property table
 //					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("DMS_AUDIT_ID") ,ConfigManager.getTransferCustomProperty(), false);
-					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getTransferCustomProperty(), false);				
+					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getTransferCustomProperty(), false);				
 
 					file.setFileYearHijri(customHijrYear+"");					
 				}
@@ -418,12 +418,12 @@ public class DestructionReportDAO extends AbstractDAO{
 				file.setPermanentSavePeriodAllDeptSum(rs.getInt("permanent_save_period_sum"));
 				
 				// use create date to calculate destruction process
-				if(DestructionConfigManager.useDestructionCreateDate()){
+				if(DBConfigManager.useDestructionCreateDate()){
 					file.setFileYearHijri(file.getCreateYearHijri());
 				}else{
 					// get custom property Date from audit property table
 //					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("DMS_AUDIT_ID") ,ConfigManager.getTransferCustomProperty(), false);				
-					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getTransferCustomProperty(), false);				
+					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getTransferCustomProperty(), false);				
 
 					file.setFileYearHijri(customHijrYear+"");					
 				}
@@ -504,12 +504,12 @@ public class DestructionReportDAO extends AbstractDAO{
 				file.setSavePeriod(rs.getInt("SAVE_PERIOD"));
 				
 				// use create date to calculate destruction process
-				if(DestructionConfigManager.useDestructionCreateDate()){
+				if(DBConfigManager.useDestructionCreateDate()){
 					file.setFileYearHijri(file.getCreateYearHijri());
 				}else{
 					// get custom property Date from audit property table
 //					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("DMS_AUDIT_ID") ,ConfigManager.getTransferCustomProperty(), false);				
-					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getTransferCustomProperty(), false);				
+					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getTransferCustomProperty(), false);				
 
 					file.setFileYearHijri(customHijrYear+"");					
 				}
@@ -598,12 +598,12 @@ public class DestructionReportDAO extends AbstractDAO{
 				file.setPermanentSavePeriodAllDeptSum(rs.getInt("permanent_save_period_sum"));
 				
 				// use create date to calculate destruction process
-				if(DestructionConfigManager.useDestructionCreateDate()){
+				if(DBConfigManager.useDestructionCreateDate()){
 					file.setFileYearHijri(file.getCreateYearHijri());
 				}else{
 					// get custom property Date from audit property table
 //					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("DMS_AUDIT_ID") ,ConfigManager.getTransferCustomProperty(),false);				
-					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getTransferCustomProperty(), false);				
+					int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getTransferCustomProperty(), false);				
 
 					file.setFileYearHijri(customHijrYear+"");										
 				}
@@ -647,11 +647,11 @@ public class DestructionReportDAO extends AbstractDAO{
 	}
 	private int getCustomPopertyDateHijriYear(int fileId, String propertyName, boolean isDestruction) throws DatabaseException{
 		if(isDestruction){
-			if(DestructionConfigManager.getDestructionCustomProperty() == null || DestructionConfigManager.getDestructionCustomProperty().equalsIgnoreCase("")){
+			if(DBConfigManager.getDestructionCustomProperty() == null || DBConfigManager.getDestructionCustomProperty().equalsIgnoreCase("")){
 				return 0;
 			}
 		}else{ 
-			if(DestructionConfigManager.getTransferCustomProperty() == null || DestructionConfigManager.getTransferCustomProperty().equalsIgnoreCase("")){
+			if(DBConfigManager.getTransferCustomProperty() == null || DBConfigManager.getTransferCustomProperty().equalsIgnoreCase("")){
 				return 0;
 			}
 	}
@@ -865,12 +865,12 @@ public List<DmsFilesReportBean> getArchiveCenterStatementFiles(int statmentId, L
 			file.setSavePeriod(rs2.getInt("SAVE_PERIOD"));
 			
 			// use create date to calculate destruction process
-			if(DestructionConfigManager.useDestructionCreateDate()){
+			if(DBConfigManager.useDestructionCreateDate()){
 				file.setFileYearHijri(file.getCreateYearHijri());
 			}else{
 				// get custom property Date from audit property table
 //				int customHijrYear = getCustomPopertyDateHijriYear(rs2.getInt("DMS_AUDIT_ID") ,ConfigManager.getTransferCustomProperty(), false);				
-				int customHijrYear = getCustomPopertyDateHijriYear(rs2.getInt("FILE_ID") ,DestructionConfigManager.getTransferCustomProperty(), false);				
+				int customHijrYear = getCustomPopertyDateHijriYear(rs2.getInt("FILE_ID") ,DBConfigManager.getTransferCustomProperty(), false);				
 
 				file.setFileYearHijri(customHijrYear+"");					
 			}
@@ -978,11 +978,11 @@ public List<DmsFilesReportBean> getNationalCenterTransferFiles(int statmentId, L
 			file.setPermanentSavePeriodAllDeptSum(rs.getInt("permanent_save_period_sum"));
 			
 			// use create date to calculate destruction process
-			if(DestructionConfigManager.useDestructionCreateDate()){
+			if(DBConfigManager.useDestructionCreateDate()){
 				file.setFileYearHijri(file.getCreateYearHijri());
 			}else{
 				// get custom property Date from audit property table
-				int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DestructionConfigManager.getDestructionCustomProperty(), false);				
+				int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("FILE_ID") ,DBConfigManager.getDestructionCustomProperty(), false);				
 //				int customHijrYear = getCustomPopertyDateHijriYear(rs.getInt("DMS_AUDIT_ID") ,ConfigManager.getTransferCustomProperty(), false);				
 				file.setFileYearHijri(customHijrYear+"");					
 			}
