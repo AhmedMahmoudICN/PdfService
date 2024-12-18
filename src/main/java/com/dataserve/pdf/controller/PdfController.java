@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import com.dataserve.pdf.service.RequestsGeneratorService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +33,9 @@ public class PdfController {
 	
 	@Autowired
 	DestroyReportPDFGenerator destroyStatmentService;
+
+	@Autowired
+	RequestsGeneratorService requestsGeneratorService;
 	
 //	@Value("${reports-logo-path}")
 //	String logoPath;
@@ -98,6 +102,21 @@ public class PdfController {
 			
 			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
 			byte[] result = service.generateDepartmentReport(params, departmentId, requestingUserName, requestedForUserId, from, to);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			logger.error("Error generating departments report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+
+	@PostMapping(path = "/generateViewRequestsReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateViewRequestsReport(
+			@RequestParam(required = false) String viewRequestId,
+			@RequestParam(required = false) String requestingUserName,
+			@RequestParam(required = false) String requestingUserDisplayName
+			){
+		try {
+			byte[] result = requestsGeneratorService.generateViewRequestReport(viewRequestId, requestingUserName);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
 			logger.error("Error generating departments report", e);

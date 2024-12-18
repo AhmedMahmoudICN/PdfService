@@ -34,6 +34,7 @@ public class PdfGeneratorService {
 	private static final String STORAGE_REPORT_NAME = "reports/StorageAuditReport.jasper";
 	private static final String BARCODE_REPORT_NAME = "barcode.jasper";
 	private static final String MULTI_BARCODES_REPORT_NAME = "barcodeS.jasper";
+	private static final String VIEW_REQUEST_REPORT_NAME = "reports/RequestViewReport.jasper";
 	
 	public byte[] generateBarcode(String serial) throws Exception {
 		try (InputStream report = getClass().getClassLoader().getResourceAsStream(BARCODE_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -54,7 +55,8 @@ public class PdfGeneratorService {
 			Date fromDate,
 			Date toDate) throws Exception {
 		JRBeanCollectionDataSource beanColDataSource = null;
-		try (ReportsDAO dao = new ReportsDAO(); InputStream report = getClass().getClassLoader().getResourceAsStream(DEPARTMENT_REPORT_NAME)) {
+		try (ReportsDAO dao = new ReportsDAO();
+			 InputStream report = getClass().getClassLoader().getResourceAsStream(DEPARTMENT_REPORT_NAME)) {
 			List<DepartmentsReportDto> data = dao.fetchDepartmentReportData(departmentId, requestedForUserId, fromDate, toDate);
 			beanColDataSource = new JRBeanCollectionDataSource(data);
 			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
@@ -63,6 +65,39 @@ public class PdfGeneratorService {
 			throw new Exception("Error generating data for Report", e);
 		}
 	}
+
+
+	public byte[] generateViewRequestReport(
+			Integer viewRequestId,
+			String requestingUserName) throws Exception {
+		Map<String,Object> parameters = getViewRequestReportParameters();
+		try (
+			 InputStream report = getClass().getClassLoader().getResourceAsStream(VIEW_REQUEST_REPORT_NAME)) {
+			JasperPrint print = JasperFillManager.fillReport(report, parameters,new JREmptyDataSource());
+			return export(print);
+		} catch (Throwable e) {
+			throw new Exception("Error generating data for Report", e);
+		}
+	}
+
+
+	private Map<String, Object> getViewRequestReportParameters() throws Exception {
+		try {
+			Map<String, Object> params = new HashMap<>();
+			params.put("statmentReportNo", "200");
+			params.put("statmentReportDate", "2023-12-18");
+			params.put("archiveCenterDeptCode", "Dept001");
+			params.put("loanPeriod", "15");
+			params.put("loanUsernameName", "John Doe");
+			params.put("documentNo", "Doc123");
+			params.put("documentDate", "2023-12-01");
+			params.put("requestDetails", "Details about the request");
+			return params;
+		} catch (Exception e) {
+			throw new Exception("Error getting report parameters!", e);
+		}
+	}
+
 
 	public byte[] generateStorageReport(
 			Map<String, Object> parameters,
