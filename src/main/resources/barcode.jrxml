@@ -17,11 +17,18 @@
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<componentElement>
-				<reportElement x="30" y="40" width="130" height="30" uuid="94d791ba-475f-405a-b1a2-0da6fd3ac374"/>
-				<jr:Code128 xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" textPosition="bottom">
+				<reportElement x="8" y="0" width="165" height="80" uuid="246495d1-aacd-4c0a-badb-be1d8b051a7f"/>
+				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<jr:codeExpression><![CDATA[$P{serial}]]></jr:codeExpression>
-				</jr:Code128>
+				</jr:QRCode>
 			</componentElement>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="FixRelativeToBottom" x="8" y="80" width="164" height="20" uuid="76796e49-d784-4ef3-b23b-80dd2d2c0231"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{serial}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
