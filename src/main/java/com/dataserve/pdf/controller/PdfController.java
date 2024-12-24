@@ -111,15 +111,16 @@ public class PdfController {
 
 	@PostMapping(path = "/generateViewRequestsReport", produces = MediaType.APPLICATION_PDF_VALUE)
 	public ResponseEntity<byte[]> generateViewRequestsReport(
-			@RequestParam(required = false) String viewRequestId,
+			@RequestParam(required = false) String corrId,
+			@RequestParam(required = false) String corrTypeId,
 			@RequestParam(required = false) String requestingUserName,
 			@RequestParam(required = false) String requestingUserDisplayName
 			){
 		try {
-			byte[] result = requestsGeneratorService.generateViewRequestReport(viewRequestId, requestingUserName);
+			byte[] result = requestsGeneratorService.generateViewRequestReport(corrId, corrTypeId);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
-			logger.error("Error generating departments report", e);
+			logger.error("Error generateing ViewRequests Report", e);
 			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}

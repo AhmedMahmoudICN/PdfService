@@ -1,13 +1,7 @@
 package com.dataserve.pdf.service;
 
-import com.dataserve.pdf.db.DestructionReportDAO;
-import com.dataserve.pdf.db.ReportsDAO;
 import com.dataserve.pdf.db.RequestsReportDAO;
-import com.dataserve.pdf.dto.BarcodeDto;
-import com.dataserve.pdf.dto.DepartmentsReportDto;
-import com.dataserve.pdf.dto.PrintReportDto;
-import com.dataserve.pdf.dto.StorageReportDto;
-import net.sf.jasperreports.engine.JREmptyDataSource;
+import com.dataserve.pdf.dto.*;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -20,47 +14,69 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
-import java.sql.Date;
 import java.util.*;
 
 @Service
 public class RequestsGeneratorService {
 	private static final String VIEW_REQUEST_REPORT_NAME = "reports/RequestViewReport.jasper";
+	private static final String LOAN_REQUEST_REPORT_NAME = "reports/RequestLoanReport.jasper";
+	private static final String COPY_REQUEST_REPORT_NAME = "reports/RequestCopyReport.jasper";
 
+	private static final String VIEW_CORR_TYPE_ID = "1";
+	private static final String LOAN_CORR_TYPE_ID = "2";
+	private static final String COPY_CORR_TYPE_ID = "3";
 
-	public byte[] generateViewRequestReport(
-			String corrId,
-			String requestingUserName) throws Exception {
-		Map<String,Object> parameters;
-		try (InputStream report = getClass().getClassLoader().getResourceAsStream(VIEW_REQUEST_REPORT_NAME)) {
-			RequestsReportDAO dao = new RequestsReportDAO();
-			String archiveCenterDeptCode = dao.getArchiveCenterCode();
-			parameters = getViewRequestReportParameters(archiveCenterDeptCode,corrId);
-
-			JasperPrint print = JasperFillManager.fillReport(report, parameters,new JREmptyDataSource());
-			return export(print);
-		} catch (Throwable e) {
-			throw new Exception("Error generating data for Report", e);
+    public byte[] generateViewRequestReport(String corrId, String corrTypeId) throws Exception {
+        JRBeanCollectionDataSource beanColDataSource;
+		String reportName;
+		// Determine the report name based on corrTypeId
+		switch (corrTypeId) {
+			case VIEW_CORR_TYPE_ID:
+				reportName = VIEW_REQUEST_REPORT_NAME;
+				break;
+			case LOAN_CORR_TYPE_ID:
+				reportName = LOAN_REQUEST_REPORT_NAME;
+				break;
+			case COPY_CORR_TYPE_ID:
+				reportName = COPY_REQUEST_REPORT_NAME;
+				break;
+			default:
+				throw new IllegalArgumentException("Invalid corrTypeId: " + corrTypeId);
 		}
-	}
+        try (InputStream report = getClass().getClassLoader().getResourceAsStream(reportName)) {
+            RequestsReportDAO dao = new RequestsReportDAO();
+
+            // Fetch data from the database
+            RequestsReportDto mainDetails = dao.fetchRequestsReportData(corrId, corrTypeId);
+
+			beanColDataSource = new JRBeanCollectionDataSource(Collections.singletonList(mainDetails));
+
+			// Fetch route details and use only the first row
+			RequestCreatorManagerRouteDetailsDto routeDetails = dao.fetchRequestCreatorManagerRouteDetails(corrId);
+			mainDetails.setManagerCreateUser(routeDetails.getManagerCreateUser());
+			mainDetails.setManagerRouteDateHijri(routeDetails.getRouteDateHijri());
+
+			// Fetch manager route details
+			ArchiveCenterManagerRouteDetailsDto managerRouteDetails = dao.fetchArchiveCenterManagerRouteDetails(corrId);
+			mainDetails.setCenterArchiveCreateUser(managerRouteDetails.getRouteUser());
+			mainDetails.setCenterArchiveRouteDateHijri(managerRouteDetails.getRouteDateHijri());
 
 
-	private Map<String, Object> getViewRequestReportParameters(String archiveCenterDeptCode,String corrId) throws Exception {
-		try {
-			Map<String, Object> params = new HashMap<>();
-			params.put("statmentReportNo", corrId);
-			params.put("statmentReportDate", "2023-12-18");
-			params.put("archiveCenterDeptCode", archiveCenterDeptCode);
-			params.put("loanPeriod", "15");
-			params.put("loanUsernameName", "John Doe");
-			params.put("documentNo", "Doc123");
-			params.put("documentDate", "2023-12-01");
-			params.put("requestDetails", "Details about the request");
-			return params;
-		} catch (Exception e) {
-			throw new Exception("Error getting report parameters!", e);
-		}
-	}
+			// Set parameters
+			Map<String, Object> parameters = new HashMap<>();
+			parameters.put("statmentReportNo", corrId);
+			parameters.put("archiveCenterDeptCode", dao.getArchiveCenterCode());
+
+
+			// Fill the report using the bean as a data source
+            JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
+
+            return export(print);
+        } catch (Throwable e) {
+            throw new Exception("Error generating data for Report", e);
+        }
+    }
+
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	private byte[] export(final JasperPrint print) throws JRException {
