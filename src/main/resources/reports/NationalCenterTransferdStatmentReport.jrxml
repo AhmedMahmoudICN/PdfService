@@ -3,6 +3,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5cf0c07f-b37d-410a-9a42-63b699af40ed">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bean Data Adapter"/>
 	<parameter name="archiveCenterDeptCode" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="SITE_NAME" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -298,7 +299,7 @@
 	<pageHeader>
 		<band height="103" splitType="Stretch">
 			<staticText>
-				<reportElement key="" x="130" y="24" width="246" height="26" uuid="df22b98f-3205-4d56-884a-dc53c06e55bb"/>
+				<reportElement key="" x="121" y="24" width="246" height="26" uuid="df22b98f-3205-4d56-884a-dc53c06e55bb"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans" size="11" isBold="true" pdfEncoding=""/>
 				</textElement>
@@ -324,13 +325,6 @@
 					<font fontName="DejaVu Sans" size="16"/>
 				</textElement>
 				<text><![CDATA[المملكة العربية السعودية ]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="staticText-2" x="380" y="25" width="174" height="26" uuid="c790fddc-447b-45ae-bef0-bac1da723c81"/>
-				<textElement textAlignment="Right">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<text><![CDATA[هيئة الرقابة النووية والإشعاعية]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="49" y="24" width="3" height="20" uuid="ef49f83c-dace-4bc9-812c-83bc07ecb015">
@@ -364,8 +358,15 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans" size="12" isBold="false"/>
 				</textElement>
-				<text><![CDATA[الوثائق التي انتهت مدة حفظها وتم ترحيلها الى المركز الوطني    ]]></text>
+				<text><![CDATA[الوثائق التي انتهت مدة حفظها وتم ترحيلها الى المركز الوطني]]></text>
 			</staticText>
+			<textField>
+				<reportElement x="367" y="24" width="187" height="26" uuid="cb58c88f-1af3-400f-8119-9ccfcdaf2528"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<detail>

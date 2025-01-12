@@ -26,8 +26,13 @@ import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.export.Exporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import org.springframework.beans.factory.annotation.Value;
+
 @Service
 public class DestroyReportPDFGenerator {
+	@Value("${reports-site-name}")
+	String siteName;
+	
 	private final String REPORT_NAME = "reports/FilesDestroyStatmentReport.jasper";
 
 	public DestroyReportPDFGenerator() throws DatabaseException {
@@ -107,7 +112,7 @@ public class DestroyReportPDFGenerator {
 		params.put("statmentReportNo", statmentReportNo);
 		params.put("statmentReportDate", statmentReportDate);
 		params.put("archiveCenterDeptCode", archiveCenterDeptCode);
-
+		params.put("SITE_NAME", siteName);
 		return params;
 	}
 	

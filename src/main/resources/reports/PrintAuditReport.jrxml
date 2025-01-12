@@ -246,8 +246,8 @@
 				<text><![CDATA[الموظف]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="355" y="24" width="180" height="30" uuid="0604d3c3-f8b6-4db8-ac16-b382e475b819"/>
-				<textElement textAlignment="Center">
+				<reportElement x="308" y="24" width="227" height="30" uuid="0604d3c3-f8b6-4db8-ac16-b382e475b819"/>
+				<textElement textAlignment="Right">
 					<font fontName="DejaVu Sans" size="14"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>

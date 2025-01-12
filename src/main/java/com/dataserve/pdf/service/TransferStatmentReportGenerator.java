@@ -26,10 +26,14 @@ import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.export.Exporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import org.springframework.beans.factory.annotation.Value;
+
 
 @Service
 public class TransferStatmentReportGenerator {
-
+	@Value("${reports-site-name}")
+	String siteName;
+	
 	public TransferStatmentReportGenerator() throws DatabaseException {
 //		try {
 //			dbConnection.initConn();
@@ -139,7 +143,7 @@ public class TransferStatmentReportGenerator {
 		params.put("statmentReportNo", statmentReportNo);
 		params.put("statmentReportDate", statmentReportDate);
 		params.put("archiveCenterDeptCode", archiveCenterDeptCode);
-
+		params.put("SITE_NAME", siteName);
 		return params;
 	}
 	

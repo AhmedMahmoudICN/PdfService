@@ -175,8 +175,8 @@
 				<text><![CDATA[المملكة العربية السعودية ]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="373" y="24" width="180" height="26" uuid="018a663a-e77b-421d-aa7d-399ae77f7c3d"/>
-				<textElement textAlignment="Center">
+				<reportElement x="350" y="24" width="203" height="26" uuid="018a663a-e77b-421d-aa7d-399ae77f7c3d"/>
+				<textElement textAlignment="Right">
 					<font fontName="DejaVu Sans" size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>

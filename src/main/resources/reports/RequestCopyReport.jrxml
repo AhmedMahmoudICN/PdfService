@@ -4,6 +4,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bean Data Adapter"/>
 	<parameter name="statmentReportNo" class="java.lang.String" isForPrompting="false"/>
 	<parameter name="archiveCenterDeptCode" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="SITE_NAME" class="java.lang.String"/>
 	<field name="fileId" class="java.lang.Integer"/>
 	<field name="addedDateHijri" class="java.lang.String"/>
 	<field name="loanViewPeriod" class="java.lang.Integer"/>
@@ -21,20 +22,6 @@
 				</textElement>
 				<text><![CDATA[المملكة العربية السعودية]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="365" y="30" width="180" height="30" uuid="f8a873d7-1c14-485e-a674-b6f017c96ea0"/>
-				<textElement textAlignment="Right">
-					<font fontName="DejaVu Sans" size="16"/>
-				</textElement>
-				<text><![CDATA[الهيئة العامة للمنافسة]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="351" y="52" width="180" height="25" uuid="d4c2b8d3-8a63-4f7d-bf78-c1ff15b2c774"/>
-				<textElement textAlignment="Right">
-					<font fontName="DejaVu Sans" size="16"/>
-				</textElement>
-				<textFieldExpression><![CDATA["رمزه (" + $P{statmentReportNo} + ")"]]></textFieldExpression>
-			</textField>
 			<staticText>
 				<reportElement x="200" y="73" width="200" height="30" forecolor="#1E7821" uuid="48a2e0f7-3f8e-44b3-a05c-bc4fcf5e86c1"/>
 				<textElement textAlignment="Center">
@@ -55,6 +42,13 @@
 					<font fontName="DejaVu Sans" size="16"/>
 				</textElement>
 				<textFieldExpression><![CDATA["رمزه (" + $P{archiveCenterDeptCode} + ")"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="40" width="216" height="26" uuid="72a2482b-d1cc-4cc1-be13-c154e8742483"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageHeader>

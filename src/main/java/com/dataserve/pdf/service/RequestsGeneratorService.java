@@ -15,9 +15,13 @@ import org.springframework.stereotype.Service;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.util.*;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
 public class RequestsGeneratorService {
+	@Value("${reports-site-name}")
+	String siteName;
+	
 	private static final String VIEW_REQUEST_REPORT_NAME = "reports/RequestViewReport.jasper";
 	private static final String LOAN_REQUEST_REPORT_NAME = "reports/RequestLoanReport.jasper";
 	private static final String COPY_REQUEST_REPORT_NAME = "reports/RequestCopyReport.jasper";
@@ -66,6 +70,7 @@ public class RequestsGeneratorService {
 			Map<String, Object> parameters = new HashMap<>();
 			parameters.put("statmentReportNo", corrId);
 			parameters.put("archiveCenterDeptCode", dao.getArchiveCenterCode());
+			parameters.put("SITE_NAME", siteName);
 
 
 			// Fill the report using the bean as a data source
