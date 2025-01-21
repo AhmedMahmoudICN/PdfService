@@ -293,7 +293,7 @@ public class ReportsDAO extends AbstractDAO {
 		List<String> conditions = new ArrayList<String>();
 		
 		if (departmentId != null){ conditions.add("DEPT.DEPT_ID = " + departmentId + " ");}
-		if (requestedForUserId != null){
+		if (requestedForUserId != null && !requestedForUserId.equalsIgnoreCase("")){
 			Pattern pattern = Pattern.compile("\\d+");
 			if (pattern.matcher(requestedForUserId).matches()) {
 				conditions.add("USERS.USER_ID = " + requestedForUserId + " ");

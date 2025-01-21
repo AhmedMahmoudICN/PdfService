@@ -159,154 +159,149 @@
 		<band splitType="Stretch"/>
 	</background>
 	<pageHeader>
-		<band height="162" splitType="Stretch">
+		<band height="260">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER}.intValue() == 1)]]></printWhenExpression>
 			<staticText>
-				<reportElement x="200" y="0" width="139" height="30" uuid="df22b98f-3205-4d56-884a-dc53c06e55bb"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12" isBold="true" pdfEncoding=""/>
-				</textElement>
-				<text><![CDATA[تقرير استخدام الادارات]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="staticText-1" x="373" y="0" width="180" height="24" uuid="7eaecb44-c74f-4b7a-a1ad-ddee4bf02326"/>
-				<textElement textAlignment="Center">
-					<font fontName="DejaVu Sans" size="14"/>
-				</textElement>
-				<text><![CDATA[المملكة العربية السعودية ]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="350" y="24" width="203" height="26" uuid="018a663a-e77b-421d-aa7d-399ae77f7c3d"/>
-				<textElement textAlignment="Right">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement key="staticText" x="373" y="72" width="180" height="29" uuid="17ce6b30-8513-4504-af98-83ee9b2e5a27">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<text><![CDATA[فترة التقرير]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="staticText" stretchType="RelativeToTallestObject" x="373" y="101" width="180" height="29" uuid="0a2c825c-2ba1-4272-852c-9b5b4e710d2d">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<text><![CDATA[الإدارة]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="staticText" x="373" y="130" width="180" height="29" uuid="0b6d0c2d-1290-4587-998b-5728ecc0799a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<text><![CDATA[الموظف]]></text>
-			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement key="textField-7" x="1" y="72" width="373" height="29" uuid="6785646a-40fc-4b43-bf96-2ce2205e4833">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{reportDateInterval}]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
-				<reportElement key="textField-7" x="1" y="101" width="373" height="28" uuid="ad559211-8fec-4fdc-907d-c3610dac493c">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{reportDepartment}]]></textFieldExpression>
-			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement key="textField-7" x="1" y="130" width="373" height="29" uuid="8aaffb95-8afe-4fce-a4c2-593bf2c0bf10">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{reportEmployee}]]></textFieldExpression>
-			</textField>
-			<staticText>
-				<reportElement key="staticText-6" x="-1" y="0" width="170" height="24" uuid="0042f705-e324-44e3-8be4-607a990a443e"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12" isBold="false" isItalic="false"/>
-				</textElement>
-				<text><![CDATA[نظام الأرشفة]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="staticText" x="115" y="24" width="54" height="20" uuid="37d780e7-e93b-4b37-8b45-c864e8aba631"/>
+				<reportElement key="staticText" x="116" y="34" width="54" height="20" uuid="372dfb6c-442d-49d3-9b7a-a35463364533"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans" size="12"/>
 				</textElement>
 				<text><![CDATA[التاريخ]]></text>
 			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="355" y="0" width="180" height="24" uuid="c5d2f948-c008-4d95-b24d-ae2f994f95b3"/>
+				<textElement textAlignment="Center">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<text><![CDATA[المملكة العربية السعودية ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-6" x="0" y="10" width="170" height="24" uuid="41c9c05c-c10f-4a4a-9c9f-91d17f83a38d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="16" isBold="false" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[نظام الأرشفة]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText" x="355" y="89" width="185" height="45" uuid="6f4f976c-0874-4f90-96ac-95e73ccf4ae5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<text><![CDATA[فترة التقرير]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-7" x="0" y="89" width="354" height="45" uuid="f5e44561-2f24-4e65-bf8f-f99470d515bd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportDateInterval}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" stretchType="RelativeToTallestObject" x="355" y="134" width="185" height="45" uuid="13f46c8f-4b6b-4a91-bb88-56296ad18ad9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<text><![CDATA[الإدارة]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement key="textField-7" x="0" y="134" width="354" height="45" uuid="c6e5677f-b155-4045-acca-60d2fdf20e9d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportDepartment}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement key="textField-7" x="0" y="180" width="354" height="45" uuid="6d347cfa-d39b-4050-b3cd-1f0e62f3f570">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportEmployee}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText" x="355" y="180" width="185" height="45" uuid="5a29e1b5-5ccd-4f80-a65e-ad417ee72f0f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="15"/>
+				</textElement>
+				<text><![CDATA[الموظف]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="319" y="24" width="216" height="26" uuid="d6ecba97-3632-45e6-a992-54fdf167a3c3"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
+			</textField>
 			<textField pattern="d/M/yyyy">
-				<reportElement x="-1" y="24" width="116" height="20" uuid="af6e7fb7-0a91-466d-9dda-8b46811aa803"/>
+				<reportElement x="0" y="34" width="116" height="20" uuid="a27780e7-5cef-4413-a708-7397dc93a93b"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans"/>
 				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement key="staticText" x="115" y="44" width="56" height="20" uuid="115e5e96-0306-4cf4-a4f1-a122884bc27b"/>
+				<reportElement key="staticText" x="116" y="54" width="56" height="20" uuid="764ecdda-fd16-4c49-b697-99bd6a5cd087"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans" size="12"/>
 				</textElement>
 				<text><![CDATA[الوقت]]></text>
 			</staticText>
 			<textField pattern="HH:mm">
-				<reportElement x="-1" y="44" width="116" height="20" uuid="a0789c98-b3d7-4321-a684-2dc30ef7cdff"/>
+				<reportElement x="0" y="54" width="116" height="20" uuid="c1f090f0-428e-42c8-b6b7-c055389da1d2"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DejaVu Sans"/>
 				</textElement>
