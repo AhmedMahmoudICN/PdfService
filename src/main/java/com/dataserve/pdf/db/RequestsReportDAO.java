@@ -2,6 +2,8 @@ package com.dataserve.pdf.db;
 
 import com.dataserve.pdf.dto.*;
 
+import com.dataserve.pdf.db.DatabaseException;
+
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -137,7 +139,29 @@ public class RequestsReportDAO extends AbstractDAO{
 		}
 	}
 
-
+	public String getCurrentUserDisplayName(String curretUserId) throws DatabaseException {
+		
+		
+		try{
+			
+			String SQL = " SELECT UserArname " + 
+						" FROM     dbo.USERS " + 
+						" WHERE UsernameLDAP = ? " ;
+					
+			stmt = con.prepareStatement(SQL);
+			stmt.setString(1, curretUserId);
+			rs = stmt.executeQuery();
+			if(rs.next()){
+				return rs.getString("UserArname");
+				
+			}
+			
+			return "";
+		} catch (SQLException e) {
+			throw new DatabaseException("Error getCurrentUserDisplayName", e);
+		} 
+	    
+	}
 
 
 }

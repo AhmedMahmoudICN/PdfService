@@ -2,8 +2,9 @@
 <!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5cf0c07f-b37d-410a-9a42-63b699af40ed">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bean Data Adapter"/>
-	<parameter name="archiveCenterDeptCode" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="archiveCenterDeptCode" class="java.lang.String"/>
 	<parameter name="SITE_NAME" class="java.lang.String"/>
+	<parameter name="P_PrintedBy" class="java.lang.String" isForPrompting="false"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -57,8 +58,9 @@
 		<groupHeader>
 			<band height="46">
 				<staticText>
-					<reportElement x="121" y="6" width="61" height="19" backcolor="#566E53" uuid="2d006dba-bbd7-46c2-8dc6-075d30b13ebd">
+					<reportElement x="295" y="4" width="62" height="20" backcolor="#566E53" uuid="2d006dba-bbd7-46c2-8dc6-075d30b13ebd">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box padding="1">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -67,12 +69,12 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="11" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="12" isBold="true" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[رمزها]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="182" y="27" width="196" height="19" uuid="fdc76760-33dc-46b7-b2f0-105afa5de6f5">
+					<reportElement x="358" y="25" width="196" height="19" uuid="fdc76760-33dc-46b7-b2f0-105afa5de6f5">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
 					</reportElement>
 					<box rightPadding="1">
@@ -82,13 +84,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans"/>
+						<font fontName="DINNextLTArabic-Regular-3"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{departmentName}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="182" y="6" width="196" height="19" backcolor="#566E53" uuid="71dc533b-10aa-4da2-a343-4f7c2fae898d">
+					<reportElement x="358" y="4" width="196" height="20" backcolor="#566E53" uuid="71dc533b-10aa-4da2-a343-4f7c2fae898d">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box padding="1">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -97,13 +100,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="11" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="12" isBold="true" pdfEncoding="Identity-H"/>
 					</textElement>
-					<text><![CDATA[الوحدة الإدارية المختصة ]]></text>
+					<text><![CDATA[الوحدة الإدارية المختصة]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="120" y="27" width="62" height="19" uuid="467c17a9-1909-4fe1-8dbe-792fc9367ad9">
+					<reportElement x="295" y="25" width="62" height="19" uuid="467c17a9-1909-4fe1-8dbe-792fc9367ad9">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
+						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					</reportElement>
 					<box rightPadding="1">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -112,16 +116,16 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans"/>
+						<font fontName="DINNextLTArabic-Regular-3"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{departmentCode}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
 		<groupFooter>
-			<band height="3">
+			<band height="7">
 				<line>
-					<reportElement x="-1" y="2" width="555" height="1" uuid="a322bfef-2035-4bc3-be42-f8d3dfa57b57"/>
+					<reportElement x="-1" y="3" width="555" height="1" uuid="a322bfef-2035-4bc3-be42-f8d3dfa57b57"/>
 				</line>
 			</band>
 		</groupFooter>
@@ -129,7 +133,7 @@
 	<group name="التصنيفات">
 		<groupExpression><![CDATA[$F{classificationSymbolicName}]]></groupExpression>
 		<groupHeader>
-			<band height="37" splitType="Stretch">
+			<band height="41" splitType="Stretch">
 				<staticText>
 					<reportElement x="500" y="1" width="54" height="18" backcolor="#566E53" uuid="00694b95-f8b8-4d03-a6f1-c75cf26cec13">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d6510ff2-2a46-4eda-a977-affd8df0756f"/>
@@ -141,12 +145,12 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[الرمز]]></text>
 				</staticText>
 				<textField>
-					<reportElement x="430" y="1" width="68" height="18" uuid="161e081f-beda-4de9-ac0c-f6d7fad239a0">
+					<reportElement x="390" y="1" width="108" height="18" uuid="161e081f-beda-4de9-ac0c-f6d7fad239a0">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d6510ff2-2a46-4eda-a977-affd8df0756f"/>
 					</reportElement>
 					<box rightPadding="1">
@@ -156,13 +160,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans"/>
+						<font fontName="DINNextLTArabic-Regular-3"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{classificationCode}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="359" y="21" width="184" height="16" backcolor="#566E53" uuid="62e3fc19-76bd-4e86-8de9-d6c1867b86c1">
+					<reportElement x="359" y="21" width="184" height="17" backcolor="#566E53" uuid="62e3fc19-76bd-4e86-8de9-d6c1867b86c1">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -171,13 +176,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[اسم الوثيقة وموضوعها]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="315" y="21" width="44" height="16" backcolor="#566E53" uuid="facdd3d0-2658-44b4-ab02-78400381b409">
+					<reportElement x="315" y="21" width="44" height="17" backcolor="#566E53" uuid="facdd3d0-2658-44b4-ab02-78400381b409">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -186,13 +192,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[رقهما]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="275" y="21" width="40" height="16" backcolor="#566E53" uuid="59952400-b345-42fc-8c8e-1fb178ea16ae">
+					<reportElement x="275" y="21" width="40" height="17" backcolor="#566E53" uuid="59952400-b345-42fc-8c8e-1fb178ea16ae">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -201,13 +208,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[تاريخها]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="225" y="21" width="50" height="16" backcolor="#566E53" uuid="4c3632f4-9e1b-4841-b2d3-2153205686f7">
+					<reportElement x="225" y="21" width="50" height="17" backcolor="#566E53" uuid="4c3632f4-9e1b-4841-b2d3-2153205686f7">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -216,12 +224,12 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[عدد اوراقها]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="175" y="21" width="50" height="16" backcolor="#566E53" uuid="acf769a5-6a1e-424c-8ab7-63e7ddffdaa9">
+					<reportElement x="175" y="21" width="50" height="17" backcolor="#566E53" uuid="acf769a5-6a1e-424c-8ab7-63e7ddffdaa9">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
 					</reportElement>
 					<box padding="1">
@@ -231,13 +239,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[مدة الحفظ]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="125" y="21" width="50" height="16" backcolor="#566E53" uuid="820ce469-8290-40df-bcd5-d4d840358749">
+					<reportElement x="125" y="21" width="50" height="17" backcolor="#566E53" uuid="820ce469-8290-40df-bcd5-d4d840358749">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -246,13 +255,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[بداية الحفظ]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="75" y="21" width="50" height="16" backcolor="#566E53" uuid="2e39098c-0a73-47c4-8407-57a9b404c126">
+					<reportElement x="75" y="21" width="50" height="17" backcolor="#566E53" uuid="2e39098c-0a73-47c4-8407-57a9b404c126">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -261,13 +271,14 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[رقم الملف]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="16" y="21" width="58" height="16" backcolor="#566E53" uuid="68036c87-3aad-4379-9ec4-46b3cdd32bc7">
+					<reportElement x="16" y="21" width="58" height="17" backcolor="#566E53" uuid="68036c87-3aad-4379-9ec4-46b3cdd32bc7">
 						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0082fe94-956d-49fe-a944-0432a27baa9f"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<box padding="1">
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -276,16 +287,16 @@
 						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 					</box>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font fontName="DejaVu Sans" size="8" isBold="true" pdfEncoding=""/>
+						<font fontName="DINNextLTArabic-Regular-3" size="10" isBold="false" pdfEncoding="Identity-H"/>
 					</textElement>
 					<text><![CDATA[رقم الصندوق]]></text>
 				</staticText>
 			</band>
 		</groupHeader>
 		<groupFooter>
-			<band height="3">
+			<band height="7">
 				<line>
-					<reportElement x="-1" y="2" width="555" height="1" uuid="a322bfef-2035-4bc3-be42-f8d3dfa57b57"/>
+					<reportElement x="-1" y="3" width="555" height="1" uuid="a322bfef-2035-4bc3-be42-f8d3dfa57b57"/>
 				</line>
 			</band>
 		</groupFooter>
@@ -296,44 +307,49 @@
 	<pageHeader>
 		<band height="102" splitType="Stretch">
 			<staticText>
-				<reportElement key="" x="125" y="13" width="225" height="47" uuid="df22b98f-3205-4d56-884a-dc53c06e55bb"/>
+				<reportElement key="" x="128" y="74" width="250" height="20" uuid="df22b98f-3205-4d56-884a-dc53c06e55bb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="11" isBold="true" pdfEncoding=""/>
+					<font fontName="DINNextLTArabic-Regular-3" size="12" isBold="true" pdfEncoding="Identity-H"/>
 				</textElement>
 				<text><![CDATA[الوثائق التى تم استلامها فى مركز الوثائق]]></text>
 			</staticText>
 			<staticText>
-				<reportElement key="" x="23" y="2" width="92" height="22" uuid="366a0664-a62a-4530-9574-52008116091b"/>
+				<reportElement key="" x="6" y="24" width="144" height="19" uuid="366a0664-a62a-4530-9574-52008116091b"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12" isBold="false" pdfEncoding=""/>
+					<font fontName="DINNextLTArabic-Regular-3" size="12" isBold="false" pdfEncoding="Identity-H"/>
 				</textElement>
-				<text><![CDATA[مركز الوثائق]]></text>
+				<text><![CDATA[إدارة مركز الوثائق والمحفوظات]]></text>
 			</staticText>
 			<staticText>
-				<reportElement key="" x="63" y="21" width="52" height="20" uuid="aab92b8a-ae27-4395-a7ec-4b7c2ca83b99"/>
+				<reportElement key="" x="69" y="39" width="30" height="19" uuid="aab92b8a-ae27-4395-a7ec-4b7c2ca83b99"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12" isBold="false" pdfEncoding=""/>
+					<font fontName="DINNextLTArabic-Regular-3" size="12" isBold="false" pdfEncoding="Identity-H"/>
 				</textElement>
-				<text><![CDATA[الرمز]]></text>
+				<text><![CDATA[رمزها]]></text>
 			</staticText>
 			<staticText>
-				<reportElement key="staticText-1" x="380" y="1" width="174" height="24" uuid="90f3e71a-10cd-49ca-b86e-190034fd463b">
+				<reportElement key="staticText-1" x="380" y="36" width="174" height="18" uuid="90f3e71a-10cd-49ca-b86e-190034fd463b">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font fontName="DejaVu Sans" size="16"/>
+				<textElement textAlignment="Right" verticalAlignment="Top">
+					<font fontName="DINNextLTArabic-Regular-3" size="12"/>
 					<paragraph rightIndent="0"/>
 				</textElement>
-				<text><![CDATA[المملكة العربية السعودية ]]></text>
+				<text><![CDATA[المملكة العربية السعودية]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="59" y="24" width="3" height="20" uuid="ef49f83c-dace-4bc9-812c-83bc07ecb015">
+				<reportElement x="66" y="42" width="3" height="19" uuid="ef49f83c-dace-4bc9-812c-83bc07ecb015">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<text><![CDATA[)]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="29" y="22" width="29" height="19" uuid="e5f19197-2575-4dc6-8e63-e2d846446075">
+				<reportElement x="30" y="39" width="35" height="19" uuid="e5f19197-2575-4dc6-8e63-e2d846446075">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
 				</reportElement>
 				<box rightPadding="1">
@@ -343,30 +359,39 @@
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="12" pdfEncoding="Identity-H"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{archiveCenterDeptCode}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="26" y="24" width="3" height="20" uuid="1fa089c0-cbd9-45d7-833b-43beebfeb271">
+				<reportElement x="29" y="42" width="3" height="19" uuid="1fa089c0-cbd9-45d7-833b-43beebfeb271">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<text><![CDATA[(]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="230" y="74" width="318" height="28" uuid="eac0f624-536b-47b4-b0bd-a0ac2c2c81da"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="12" isBold="false"/>
-				</textElement>
-				<text><![CDATA[الوثائق التي انتهت مدة حفظها وتم استلامها فى مركز الوثائق]]></text>
-			</staticText>
 			<textField>
-				<reportElement x="359" y="25" width="197" height="26" uuid="696949f9-5f88-48b3-b1c4-79461cf74a29"/>
+				<reportElement x="380" y="50" width="176" height="19" uuid="696949f9-5f88-48b3-b1c4-79461cf74a29">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
 				<textElement textAlignment="Right">
-					<font fontName="DejaVu Sans" size="12"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
 			</textField>
+			<staticText>
+				<reportElement key="" x="490" y="63" width="63" height="19" uuid="69b74f17-8a10-435d-9236-025e3cd7607b"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DINNextLTArabic-Regular-3" size="12" isBold="false" pdfEncoding="Identity-H"/>
+				</textElement>
+				<text><![CDATA[رمزها (367)]]></text>
+			</staticText>
+			<image>
+				<reportElement x="452" y="1" width="100" height="40" uuid="aa32339d-e90a-49ff-bc56-9e5086bfdbe7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA["logo_osp.png"]]></imageExpression>
+			</image>
 		</band>
 	</pageHeader>
 	<detail>
@@ -382,7 +407,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{folerNo}]]></textFieldExpression>
 			</textField>
@@ -397,7 +422,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{boxNo}]]></textFieldExpression>
 			</textField>
@@ -412,7 +437,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fileId}]]></textFieldExpression>
 			</textField>
@@ -427,7 +452,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{savePeriod}]]></textFieldExpression>
 			</textField>
@@ -442,12 +467,12 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{createYearHijri}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="225" y="0" width="50" height="19" uuid="0b43d00f-3a24-4741-8979-5a641ceace81">
+				<reportElement x="223" y="0" width="52" height="19" uuid="0b43d00f-3a24-4741-8979-5a641ceace81">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="de91e3c5-c9d9-4777-996a-e32c027e3060"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
@@ -457,7 +482,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{noPages}]]></textFieldExpression>
 			</textField>
@@ -472,7 +497,7 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{documentTitle}]]></textFieldExpression>
 			</textField>
@@ -487,18 +512,41 @@
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans" size="10"/>
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fileYearHijri}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="20" splitType="Stretch">
+		<band height="29" splitType="Stretch">
+			<textField isBlankWhenNull="false">
+				<reportElement key="textField" x="31" y="5" width="78" height="20" uuid="419cf5a0-a48f-4a19-ba78-5ddca1501aea"/>
+				<textElement textAlignment="Left" verticalAlignment="Top">
+					<font fontName="DINNextLTArabic-Regular-3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["  صفحة  "+ $V{PAGE_NUMBER} + "  من  "]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" isBlankWhenNull="false">
+				<reportElement key="textField" x="1" y="5" width="29" height="20" uuid="5344c965-24fe-4d78-98f2-6fe27a0ae433"/>
+				<textElement textAlignment="Right">
+					<font fontName="DINNextLTArabic-Regular-3"/>
+				</textElement>
+				<textFieldExpression><![CDATA["" + $V{PAGE_NUMBER} + ""]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement key="staticText-12" x="490" y="5" width="63" height="20" uuid="0b33fe35-9d2d-4030-ae49-8a89dcb17378"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DINNextLTArabic-Regular-3" size="10"/>
+				</textElement>
+				<text><![CDATA[طبع بواسطة]]></text>
+			</staticText>
 			<textField>
-				<reportElement x="260" y="0" width="40" height="20" uuid="d4d5dd03-8019-4f92-9cb9-f0fb0c3df9b0"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+				<reportElement x="380" y="5" width="108" height="20" uuid="cfa117a8-7f71-4627-ae05-13de09270867"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DINNextLTArabic-Regular-3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{P_PrintedBy}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>

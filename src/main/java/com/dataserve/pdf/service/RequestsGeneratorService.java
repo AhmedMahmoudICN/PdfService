@@ -30,7 +30,7 @@ public class RequestsGeneratorService {
 	private static final String LOAN_CORR_TYPE_ID = "2";
 	private static final String COPY_CORR_TYPE_ID = "3";
 
-    public byte[] generateViewRequestReport(String corrId, String corrTypeId) throws Exception {
+    public byte[] generateViewRequestReport(String corrId, String corrTypeId, String requestingUserName, String requestingUserDisplayName) throws Exception {
         JRBeanCollectionDataSource beanColDataSource;
 		String reportName;
 		// Determine the report name based on corrTypeId
@@ -64,6 +64,8 @@ public class RequestsGeneratorService {
 			ArchiveCenterManagerRouteDetailsDto managerRouteDetails = dao.fetchArchiveCenterManagerRouteDetails(corrId);
 			mainDetails.setCenterArchiveCreateUser(managerRouteDetails.getRouteUser());
 			mainDetails.setCenterArchiveRouteDateHijri(managerRouteDetails.getRouteDateHijri());
+			
+			String currentUserDisplayName= dao.getCurrentUserDisplayName(requestingUserName);
 
 
 			// Set parameters
@@ -71,6 +73,7 @@ public class RequestsGeneratorService {
 			parameters.put("statmentReportNo", corrId);
 			parameters.put("archiveCenterDeptCode", dao.getArchiveCenterCode());
 			parameters.put("SITE_NAME", siteName);
+			parameters.put("P_PrintedBy", currentUserDisplayName);
 
 
 			// Fill the report using the bean as a data source

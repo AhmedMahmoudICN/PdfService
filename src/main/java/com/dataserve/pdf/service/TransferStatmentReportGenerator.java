@@ -63,8 +63,9 @@ public class TransferStatmentReportGenerator {
 				data = dao.fetchNationalCenterTransferdFilesData(locale);
 			}
 			String archiveCenterDeptCode = dao.getArchiveCenterCode();
+			String currentUserDisplayName= dao.getCurrentUserDisplayName(userIdStr);
 			beanColDataSource = new JRBeanCollectionDataSource(data);
-			Map<String, Object> parameters = getReportParameters(userIdStr, statmentReportNo , statmentReportDate, archiveCenterDeptCode );
+			Map<String, Object> parameters = getReportParameters(userIdStr, statmentReportNo , statmentReportDate, archiveCenterDeptCode, currentUserDisplayName );
 
 			report = getClass().getClassLoader().getResourceAsStream(REPORT_NAME);
 			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
@@ -111,8 +112,9 @@ public class TransferStatmentReportGenerator {
 
 			} 
 			String archiveCenterDeptCode = dao.getArchiveCenterCode();
+			String currentUserDisplayName= dao.getCurrentUserDisplayName(userIdStr);
 			beanColDataSource = new JRBeanCollectionDataSource(data);
-			Map<String, Object> parameters = getReportParameters(userIdStr, reportBean.getStatmentNumber() , reportBean.getStatmentDateStr(), archiveCenterDeptCode );
+			Map<String, Object> parameters = getReportParameters(userIdStr, reportBean.getStatmentNumber() , reportBean.getStatmentDateStr(), archiveCenterDeptCode, currentUserDisplayName );
 
 			report = getClass().getClassLoader().getResourceAsStream(REPORT_NAME);
 			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
@@ -137,13 +139,14 @@ public class TransferStatmentReportGenerator {
 
 		}
 	}
-	private Map<String, Object> getReportParameters(String userIdStr, String statmentReportNo, String statmentReportDate, String archiveCenterDeptCode) {
+	private Map<String, Object> getReportParameters(String userIdStr, String statmentReportNo, String statmentReportDate, String archiveCenterDeptCode,String currentUserDisplayName) {
 		Map<String, Object> params = new HashMap<String, Object>();
 		params.put("userIdStr", userIdStr);
 		params.put("statmentReportNo", statmentReportNo);
 		params.put("statmentReportDate", statmentReportDate);
 		params.put("archiveCenterDeptCode", archiveCenterDeptCode);
 		params.put("SITE_NAME", siteName);
+		params.put("P_PrintedBy", currentUserDisplayName);
 		return params;
 	}
 	

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="document_request" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="d3a4e8bc-8ef9-4c73-a03f-4725f9e1d1fb">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Bean Data Adapter"/>
+	<parameter name="statmentReportNo" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="archiveCenterDeptCode" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="SITE_NAME" class="java.lang.String"/>
+	<field name="fileId" class="java.lang.Integer"/>
+	<field name="addedDateHijri" class="java.lang.String"/>
+	<field name="loanViewPeriod" class="java.lang.Integer"/>
+	<field name="createUser" class="java.lang.String"/>
+	<field name="managerCreateUser" class="java.lang.String"/>
+	<field name="managerRouteDateHijri" class="java.lang.String"/>
+	<field name="centerArchiveCreateUser" class="java.lang.String"/>
+	<field name="centerArchiveRouteDateHijri" class="java.lang.String"/>
+	<pageHeader>
+		<band height="110">
+			<staticText>
+				<reportElement x="375" y="10" width="180" height="30" uuid="2b643c1a-3d79-4a5f-9c37-1f0f234e8aab"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<text><![CDATA[المملكة العربية السعودية]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="170" y="73" width="250" height="28" uuid="48a2e0f7-3f8e-44b3-a05c-bc4fcf5e86c1"/>
+				<textElement textAlignment="Center">
+					<font fontName="DejaVu Sans" size="18" isBold="true"/>
+				</textElement>
+				<text><![CDATA[طلب الإطلاع على وثيقة]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="20" y="10" width="180" height="30" uuid="54b59a89-8d23-4a65-b1b7-3a58a8aee9ec"/>
+				<textElement textAlignment="Left">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<text><![CDATA[مركز الوثائق و المحفوظات]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="60" y="30" width="180" height="25" uuid="a3b894c7-9f47-4171-9f1d-1a07a3eb8e8d"/>
+				<textElement textAlignment="Left">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["رمزه (" + ($P{archiveCenterDeptCode} == null ? "" : $P{archiveCenterDeptCode}) + ")"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="340" y="39" width="216" height="26" uuid="658fdcbe-8860-4b47-8402-ecdd82a9db80"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SITE_NAME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="550">
+			<rectangle>
+				<reportElement x="-1" y="17" width="557" height="498" uuid="a92fb06d-0afb-4b87-bf25-4727fc06da68"/>
+			</rectangle>
+			<textField>
+				<reportElement x="46" y="217" width="500" height="25" uuid="33bcbf49-f22d-45f3-aa99-4533fa439e2a"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="17"/>
+				</textElement>
+				<textFieldExpression><![CDATA["نأمل منكم إجراء اللازم، ودمتم بخير."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="1" y="140" width="213" height="25" uuid="e3558d8b-bd77-4894-ae75-d26cf5b8340a"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["لمدة " + ($F{loanViewPeriod} == null ? "" : $F{loanViewPeriod}) + " أيام"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="46" y="85" width="500" height="50" uuid="174bed28-3f4f-4a02-bb96-fd8483dd07b4"/>
+				<textElement textAlignment="Right" markup="styled">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["نظرا لحاجة الإدارة لاستعارة أساس الصادر رقم    " 
+        + ($F{fileId} == null ? "" : $F{fileId}) + "\nوتاريخ  " + ($F{addedDateHijri} == null ? "" : $F{addedDateHijri}) + "   أساس القيد"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="52" y="44" width="500" height="30" uuid="dcf2412f-eb55-4784-b538-0517c05ee26f"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ بعد التحية]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="49" y="22" width="500" height="30" uuid="e68d09f2-95f3-4c7d-8e6e-c96c70b073a9"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[المحترم مدير مركز الوثائق والمحفوظات]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="206" y="141" width="339" height="25" uuid="08fcace3-b3f3-4623-a61f-3c6190a426f3"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["المتعلق ب  " + ($F{createUser} == null ? "" : $F{createUser})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="45" y="174" width="500" height="50" uuid="faec58e4-0bb6-4cd6-aa93-d248e5721914"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["لمعالجة المعاملة المقيدة برقم   " 
+                    +($F{fileId} == null ? "" : $F{fileId}) + "   وتاريخ   " + ($F{addedDateHijri} == null ? "" : $F{addedDateHijri})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="-2" y="263" width="254" height="25" uuid="e87daa33-34ca-4944-8078-6e60534168bf"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["مدير   :  " + ($F{managerCreateUser} == null ? "" : $F{managerCreateUser})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="3" y="312" width="254" height="25" uuid="388dedca-cf08-41cc-8824-a1101bc06403"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["الاسم  :  " + ($F{managerCreateUser} == null ? "" : $F{managerCreateUser})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="8" y="334" width="254" height="25" uuid="4612060a-941a-4866-9799-4ee4f03d6e9e"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["التاريخ :  " + ($F{managerRouteDateHijri} == null ? "" : $F{managerRouteDateHijri})]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="2" y="287" width="254" height="25" uuid="180a79d0-6dcf-4823-99e2-2e326d0d3b6f"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["التوقيع :  " + "....................."]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="3" y="369" width="551" height="1" uuid="a7554099-f218-486a-ada6-2256ed8929e3"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="8" y="406" width="254" height="25" uuid="c306b819-6a0b-4937-945a-e335fe441c56"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["مسؤول الوثائق :  " + ($F{centerArchiveCreateUser} == null ? "" : $F{centerArchiveCreateUser})]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="11" y="428" width="254" height="25" uuid="62156e19-16e8-4049-bdd4-2274ad3ae75a"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["توقيعه :  " + "....................."]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="14" y="456" width="254" height="25" uuid="8dcf7221-8686-4093-bbb0-175da275dab2"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<textFieldExpression><![CDATA["التاريخ :  " + ($F{centerArchiveRouteDateHijri} == null ? "" : $F{centerArchiveRouteDateHijri})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="360" y="376" width="180" height="30" uuid="6c1838d9-a543-4685-9086-717f658d621f"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="18"/>
+				</textElement>
+				<text><![CDATA[تعار الوثائق المطلوبة]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-42" y="-9" width="180" height="30" uuid="0c7758fa-68a1-457f-a4ae-866565fd7d6c"/>
+				<textElement textAlignment="Right">
+					<font fontName="DejaVu Sans" size="16"/>
+				</textElement>
+				<text><![CDATA[نموذج اعارة رقم (1)
+]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20">
+			<textField>
+				<reportElement x="260" y="0" width="40" height="20" uuid="d4d5dd03-8019-4f92-9cb9-f0fb0c3df9b0"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["صفحة " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

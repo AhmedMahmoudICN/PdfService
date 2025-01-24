@@ -99,8 +99,8 @@ public class PdfController {
 			if (toDate != null) {
 				to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
 			}
-			
-			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
+			String archiveCenterDeptCode = service.getArchiveCenterCode();
+			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName, archiveCenterDeptCode);
 			byte[] result = service.generateDepartmentReport(params, departmentId, requestingUserName, requestedForUserId, from, to);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
@@ -117,7 +117,7 @@ public class PdfController {
 			@RequestParam(required = false) String requestingUserDisplayName
 			){
 		try {
-			byte[] result = requestsGeneratorService.generateViewRequestReport(corrId, corrTypeId);
+			byte[] result = requestsGeneratorService.generateViewRequestReport(corrId, corrTypeId, requestingUserName, requestingUserDisplayName );
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
 			logger.error("Error generateing ViewRequests Report", e);
@@ -150,8 +150,8 @@ public class PdfController {
 			if (departmentDisplayName == null || "".trim().equals(departmentDisplayName)) {
 				requestedForDisplayName = reportUserDisplayName;
 			}
-			
-			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, reportUserDisplayName, requestedForDisplayName);
+			String archiveCenterDeptCode = service.getArchiveCenterCode(); 
+			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, reportUserDisplayName, requestedForDisplayName, archiveCenterDeptCode);
 			byte[] result = service.generateStorageReport(params, unitTypeId, actionTypeId, from, to, departmentId, reportUserId);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
@@ -181,8 +181,8 @@ public class PdfController {
 			if (toDate != null) {
 				to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
 			}
-			
-			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName);
+			String archiveCenterDeptCode = service.getArchiveCenterCode();
+			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName, archiveCenterDeptCode);
 			byte[] result = service.generatePrintBarcodeReport(params, unitTypeId, from, to, requestedForUserId, departmentId, requestingUserName);
 			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
 		} catch (Exception e) {
@@ -196,7 +196,8 @@ public class PdfController {
 			Date fromDate, 
 			Date toDate, 
 			String currentUser,
-			String printedForUser) throws Exception {
+			String printedForUser,
+			String archiveCenterDeptCode) throws Exception {
 		try {	
 			String reportDateInterval = " من ";
 			if (fromDate != null) {
@@ -217,6 +218,7 @@ public class PdfController {
 			params.put("reportEmployee", printedForUser);
 			params.put("P_PrintedBy", currentUser);
 			params.put("SITE_NAME", siteName);
+			params.put("archiveCenterDeptCode", archiveCenterDeptCode);
 //			params.put("logoPath", logoPath);
 			return params;
 		} catch (Exception e) {

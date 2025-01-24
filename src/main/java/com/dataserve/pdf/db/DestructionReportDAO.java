@@ -1062,4 +1062,28 @@ public int getNextNationalCenterStatmentNumber() throws DatabaseException {
 		throw new DatabaseException("Error getNextNationalCenterStatmentNumber", e);
 	} 
 }
+
+public String getCurrentUserDisplayName(String curretUserId) throws DatabaseException {
+	
+	
+	try{
+		
+		String SQL = " SELECT UserArname " + 
+					" FROM     dbo.USERS " + 
+					" WHERE UsernameLDAP = ? " ;
+				
+		stmt = con.prepareStatement(SQL);
+		stmt.setString(1, curretUserId);
+		rs = stmt.executeQuery();
+		if(rs.next()){
+			return rs.getString("UserArname");
+			
+		}
+		
+		return "";
+	} catch (SQLException e) {
+		throw new DatabaseException("Error getCurrentUserDisplayName", e);
+	} 
+    
+}
 }

@@ -13,6 +13,7 @@ import com.dataserve.pdf.dto.ArchiveFolderReportDto;
 import com.dataserve.pdf.dto.DepartmentsReportDto;
 import com.dataserve.pdf.dto.PrintReportDto;
 import com.dataserve.pdf.dto.StorageReportDto;
+import com.dataserve.pdf.db.DatabaseException;
 
 public class ReportsDAO extends AbstractDAO {
 
@@ -318,5 +319,31 @@ public class ReportsDAO extends AbstractDAO {
 		sql.append("\nORDER BY DEPT.DEPT_AR_NAME, CENTER.NAME_AR, USERS.UserArname, CLASSES.CLASS_AR_NAME");
 		return sql.toString();
 	}
+	
+	public String getArchiveCenterCode() throws DatabaseException {
+			
+			
+			try{
+				
+				String SQL = " SELECT "
+						+ " DEPARTMENTS.DEPT_CODE "
+						+ "FROM "   
+						+" dbo.DEPARTMENTS "	
+						+" WHERE  "
+						+" DEPARTMENTS.IS_ARCHIVE_CENTER = 1 ";
+						
+				stmt = con.prepareStatement(SQL);
+				rs = stmt.executeQuery();
+				if(rs.next()){
+					return rs.getString("DEPT_CODE");
+					
+				}
+				
+				return "";
+			} catch (SQLException e) {
+				throw new DatabaseException("Error getArchiveCenterCode", e);
+			} 
+	        
+		}
 
 }
