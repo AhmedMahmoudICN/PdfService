@@ -11,9 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -109,6 +107,41 @@ public class PdfController {
 		}
 	}
 
+	@PostMapping(path = "/generateDepartmentsReportExcel",
+			produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	public ResponseEntity<byte[]> generateDepartmentsReportExcel(
+			@RequestParam(required = false) Integer departmentId,
+			@RequestParam(required = false) String departmentDisplayName,
+			@RequestParam(required = false) String fromDate,
+			@RequestParam(required = false) String toDate,
+			@RequestParam(required = false) String requestingUserName,
+			@RequestParam(required = false) String requestingUserDisplayName,
+			@RequestParam(required = false) String requestedForUserId,
+			@RequestParam(required = false) String requestedForDisplayName) {
+
+		try {
+			Date from = (fromDate != null) ? new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime()) : null;
+			Date to = (toDate != null) ? new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime()) : null;
+
+			String archiveCenterDeptCode = service.getArchiveCenterCode();
+			Map<String, Object> params = getReportParameters(departmentDisplayName, from, to,
+					requestingUserDisplayName, requestedForDisplayName, archiveCenterDeptCode);
+
+			byte[] result = service.generateDepartmentReportExcel(params, departmentId, requestingUserName, requestedForUserId, from, to);
+
+			HttpHeaders headers = new HttpHeaders();
+			headers.setContentDisposition(ContentDisposition.attachment().filename("departments_report.xlsx").build());
+			headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
+			return new ResponseEntity<>(result, headers, HttpStatus.OK);
+
+		} catch (Exception e) {
+			logger.error("Error generating departments Excel report", e);
+			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+
+
 	@PostMapping(path = "/generateViewRequestsReport", produces = MediaType.APPLICATION_PDF_VALUE)
 	public ResponseEntity<byte[]> generateViewRequestsReport(
 			@RequestParam(required = false) String corrId,
@@ -159,8 +192,52 @@ public class PdfController {
 			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
-	
-	@PostMapping(path = "/generatePrintBarcodeReport", produces = MediaType.APPLICATION_PDF_VALUE)
+
+
+    @PostMapping(path = "/generateStorageReportExcel", produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+    public ResponseEntity<byte[]> generateStorageReportExcel(
+            @RequestParam(required = false) Integer unitTypeId,
+            @RequestParam(required = false) Integer actionTypeId,
+            @RequestParam(required = false) Integer departmentId,
+            @RequestParam(required = false) String departmentDisplayName,
+            @RequestParam(required = false) String fromDate,
+            @RequestParam(required = false) String toDate,
+            @RequestParam(required = false) String reportUserId,
+            @RequestParam(required = false) String reportUserDisplayName) {
+
+        try {
+            Date from = null;
+            if (fromDate != null) {
+                from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
+            }
+
+            Date to = null;
+            if (toDate != null) {
+                to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
+            }
+
+            String requestedForDisplayName = (departmentDisplayName == null || departmentDisplayName.trim().isEmpty())
+                    ? reportUserDisplayName
+                    : departmentDisplayName;
+
+            String archiveCenterDeptCode = service.getArchiveCenterCode();
+            Map<String, Object> params = getReportParameters(departmentDisplayName, from, to, reportUserDisplayName, requestedForDisplayName, archiveCenterDeptCode);
+
+            byte[] result = service.generateStorageReportExcel(params, unitTypeId, actionTypeId, from, to, departmentId, reportUserId);
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDisposition(ContentDisposition.attachment().filename("storage_report.xlsx").build());
+            headers.setContentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"));
+
+            return new ResponseEntity<>(result, headers, HttpStatus.OK);
+
+        } catch (Exception e) {
+            logger.error("Error generating Excel storage report", e);
+            return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PostMapping(path = "/generatePrintBarcodeReport", produces = MediaType.APPLICATION_PDF_VALUE)
 	public ResponseEntity<byte[]> generatePrintBarcodeReport(
 			@RequestParam(required = false) Integer unitTypeId,
 			@RequestParam(required = false) Integer departmentId,
@@ -188,6 +265,43 @@ public class PdfController {
 		} catch (Exception e) {
 			logger.error("Error generating print barcode report", e);
 			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+
+	@PostMapping(path = "/generatePrintBarcodeReportExcel",
+			produces = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+	public ResponseEntity<byte[]> generatePrintBarcodeReportExcel(
+			@RequestParam(required = false) Integer unitTypeId,
+			@RequestParam(required = false) Integer departmentId,
+			@RequestParam(required = false) String departmentDisplayName,
+			@RequestParam(required = false) String fromDate,
+			@RequestParam(required = false) String toDate,
+			@RequestParam(required = false) String requestingUserName,
+			@RequestParam(required = false) String requestingUserDisplayName,
+			@RequestParam(required = false) String requestedForUserId,
+			@RequestParam(required = false) String requestedForDisplayName) {
+
+		try {
+			Date from = null;
+			if (fromDate != null) {
+				from = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(fromDate).getTime());
+			}
+
+			Date to = null;
+			if (toDate != null) {
+				to = new Date(new SimpleDateFormat("dd/MM/yyyy").parse(toDate).getTime());
+			}
+
+			String archiveCenterDeptCode = service.getArchiveCenterCode();
+			Map<String,Object> params = getReportParameters(departmentDisplayName, from, to, requestingUserDisplayName, requestedForDisplayName, archiveCenterDeptCode);
+
+			byte[] result = service.generatePrintBarcodeExcel(params, unitTypeId, from, to, requestedForUserId, departmentId, requestingUserName);
+
+			return new ResponseEntity<>(result, HttpStatus.OK);
+
+		} catch (Exception e) {
+			logger.error("Error generating Excel barcode report", e);
+			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
 

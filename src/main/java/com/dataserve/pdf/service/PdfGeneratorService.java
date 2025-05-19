@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 import org.springframework.stereotype.Service;
 
 import com.dataserve.pdf.db.ReportsDAO;
@@ -30,8 +32,11 @@ import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 @Service
 public class PdfGeneratorService {
 	private static final String DEPARTMENT_REPORT_NAME = "reports/DepartmentsReport.jasper";
+	private static final String DEPARTMENT_REPORT_NAME_EXCEL = "reports/DepartmentsReport-excel.jasper";
 	private static final String PRINT_BARCODE_REPORT_NAME = "reports/PrintAuditReport.jasper";
+	private static final String PRINT_BARCODE_REPORT_NAME_EXCEL = "reports/PrintAuditReport-excel.jasper";
 	private static final String STORAGE_REPORT_NAME = "reports/StorageAuditReport.jasper";
+	private static final String STORAGE_REPORT_NAME_excel = "reports/StorageAuditReport-excel.jasper";
 	private static final String BARCODE_REPORT_NAME = "barcode.jasper";
 	private static final String MULTI_BARCODES_REPORT_NAME = "barcodeS.jasper";
 	
@@ -65,6 +70,49 @@ public class PdfGeneratorService {
 		}
 	}
 
+	public byte[] generateDepartmentReportExcel(
+			Map<String, Object> parameters,
+			Integer departmentId,
+			String requestingUserName,
+			String requestedForUserId,
+			Date fromDate,
+			Date toDate) throws Exception {
+
+		JRBeanCollectionDataSource beanColDataSource;
+		try (ReportsDAO dao = new ReportsDAO();
+			 InputStream report = getClass().getClassLoader().getResourceAsStream(DEPARTMENT_REPORT_NAME_EXCEL)) {
+
+			List<DepartmentsReportDto> data = dao.fetchDepartmentReportData(departmentId, requestedForUserId, fromDate, toDate);
+			beanColDataSource = new JRBeanCollectionDataSource(data);
+			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
+
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			JRXlsxExporter exporter = new JRXlsxExporter();
+			exporter.setExporterInput(new SimpleExporterInput(print));
+			exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(out));
+
+			SimpleXlsxReportConfiguration config = new SimpleXlsxReportConfiguration();
+//			config.setDetectCellType(true);
+//			config.setWhitePageBackground(false);
+//			config.setOnePagePerSheet(false);
+//			exporter.setConfiguration(config);
+
+			config.setDetectCellType(true);
+			config.setCollapseRowSpan(false); // Avoids merged cell collapses
+			config.setOnePagePerSheet(false);
+			config.setWhitePageBackground(false);
+			config.setRemoveEmptySpaceBetweenRows(true);
+			config.setIgnoreGraphics(false); // allow logo/image
+//			exporter.setConfiguration(config);
+
+			exporter.exportReport();
+			return out.toByteArray();
+
+		} catch (Throwable e) {
+			throw new Exception("Error generating Excel report", e);
+		}
+	}
+
 
 
 	public byte[] generateStorageReport(
@@ -87,6 +135,48 @@ public class PdfGeneratorService {
 		}
 	}
 
+	public byte[] generateStorageReportExcel(
+			Map<String, Object> parameters,
+			Integer unitTypeId,
+			Integer actionTypeId,
+			Date fromDate,
+			Date toDate,
+			Integer departmentId,
+			String currentUserId) throws Exception {
+
+		try (InputStream report = getClass().getClassLoader().getResourceAsStream(STORAGE_REPORT_NAME_excel)) {
+			List<HashMap<String, Object>> storageData = generateStorageAuditData(unitTypeId, actionTypeId, fromDate, toDate, currentUserId, departmentId);
+			JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(storageData);
+			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
+
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			JRXlsxExporter exporter = new JRXlsxExporter();
+			exporter.setExporterInput(new SimpleExporterInput(print));
+			exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(out));
+
+			SimpleXlsxReportConfiguration config = new SimpleXlsxReportConfiguration();
+//			config.setDetectCellType(true);
+//			config.setOnePagePerSheet(false);
+//			config.setWhitePageBackground(false);
+//			exporter.setConfiguration(config);
+
+			config.setDetectCellType(true);
+			config.setCollapseRowSpan(false); // Avoids merged cell collapses
+			config.setOnePagePerSheet(false);
+			config.setWhitePageBackground(false);
+			config.setRemoveEmptySpaceBetweenRows(true);
+			config.setIgnoreGraphics(false); // allow logo/image
+//			exporter.setConfiguration(config);
+
+			exporter.exportReport();
+			return out.toByteArray();
+
+		} catch (Exception e) {
+			throw new Exception("Error generating Excel report", e);
+		}
+	}
+
+
 	public byte[] generatePrintBarcodeReport(
 			Map<String, Object> parameters,
 			Integer unitTypeId, 
@@ -106,6 +196,50 @@ public class PdfGeneratorService {
 			throw new Exception("Error generating data for Report", e);
 		}
 	}
+
+	public byte[] generatePrintBarcodeExcel(
+			Map<String, Object> parameters,
+			Integer unitTypeId,
+			Date fromDate,
+			Date toDate,
+			String requestedForUserId,
+			Integer departmentId,
+			String currentUserId) throws Exception {
+
+		try (InputStream report = getClass().getClassLoader().getResourceAsStream(PRINT_BARCODE_REPORT_NAME_EXCEL)) {
+			List<HashMap<String, Object>> data = generatePrintAuditData(unitTypeId, fromDate, toDate, requestedForUserId, departmentId);
+			JRBeanCollectionDataSource beanColDataSource = new JRBeanCollectionDataSource(data);
+			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
+
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			JRXlsxExporter exporter = new JRXlsxExporter();
+
+			exporter.setExporterInput(new SimpleExporterInput(print));
+			exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(out));
+
+			SimpleXlsxReportConfiguration config = new SimpleXlsxReportConfiguration();
+//			config.setDetectCellType(true);
+//			config.setOnePagePerSheet(false);
+//			config.setWhitePageBackground(false);
+//			exporter.setConfiguration(config);
+
+			config.setDetectCellType(true);
+			config.setCollapseRowSpan(false); // Avoids merged cell collapses
+			config.setOnePagePerSheet(false);
+			config.setWhitePageBackground(false);
+			config.setRemoveEmptySpaceBetweenRows(true);
+			config.setIgnoreGraphics(false); // allow logo/image
+//			exporter.setConfiguration(config);
+			
+
+			exporter.exportReport();
+			return out.toByteArray();
+
+		} catch (Exception e) {
+			throw new Exception("Error generating Excel report", e);
+		}
+	}
+
 
 	private List<HashMap<String, Object>> generatePrintAuditData(Integer unitTypeId, Date fromDate, Date toDate, String requestedForUserId, Integer departmentId) throws Exception {
 		try (ReportsDAO dao = new ReportsDAO();) {
