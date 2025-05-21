@@ -180,14 +180,14 @@
 				<textFieldExpression><![CDATA[$P{reportEmployee}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement key="staticText" x="115" y="60" width="34" height="20" uuid="3f7f6a05-baa4-4e30-b433-cfd404711adc"/>
+				<reportElement key="staticText" x="108" y="60" width="41" height="20" uuid="3f7f6a05-baa4-4e30-b433-cfd404711adc"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DINNextLTArabic-Regular-3" size="12"/>
 				</textElement>
 				<text><![CDATA[التاريخ]]></text>
 			</staticText>
 			<textField pattern="d/M/yyyy">
-				<reportElement x="-1" y="60" width="116" height="20" uuid="5906e884-fbf0-4b97-8c39-5480d0cea692"/>
+				<reportElement x="-8" y="60" width="116" height="20" uuid="5906e884-fbf0-4b97-8c39-5480d0cea692"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DINNextLTArabic-Regular-3"/>
 				</textElement>
@@ -201,7 +201,7 @@
 				<text><![CDATA[الوقت]]></text>
 			</staticText>
 			<textField pattern="HH:mm">
-				<reportElement x="-1" y="80" width="116" height="20" uuid="b7e718ad-7587-4dac-9bbf-014c14439b46"/>
+				<reportElement x="-7" y="80" width="116" height="20" uuid="b7e718ad-7587-4dac-9bbf-014c14439b46"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font fontName="DINNextLTArabic-Regular-3"/>
 				</textElement>
