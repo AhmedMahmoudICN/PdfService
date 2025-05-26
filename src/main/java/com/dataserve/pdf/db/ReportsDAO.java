@@ -14,6 +14,7 @@ import com.dataserve.pdf.dto.DepartmentsReportDto;
 import com.dataserve.pdf.dto.PrintReportDto;
 import com.dataserve.pdf.dto.StorageReportDto;
 import com.dataserve.pdf.db.DatabaseException;
+import com.dataserve.pdf.dto.UsersPermissionsReportDto;
 
 public class ReportsDAO extends AbstractDAO {
 
@@ -345,5 +346,61 @@ public class ReportsDAO extends AbstractDAO {
 			} 
 	        
 		}
+	public List<UsersPermissionsReportDto> fetchUsersPermissionsData(Integer departmentId, String requestedForUserId,
+			String userIds) throws Exception{
+		String sql = getUsersPermissionsReportQuery(departmentId, requestedForUserId, userIds);
+		
+		try {
+			stmt = con.prepareStatement(sql.toString());
+			rs = stmt.executeQuery();
+			List<UsersPermissionsReportDto> result = new ArrayList<UsersPermissionsReportDto>();
+			while (rs.next()) {				
+				UsersPermissionsReportDto bean = new UsersPermissionsReportDto();
+				bean.setPermisssionName(rs.getString("PermissionArName"));
+				bean.setUserName(rs.getString("UserArname"));
 
+				result.add(bean);
+			}
+			return result;
+		} catch (Exception e) {
+			throw new Exception("Error fetching Departments report data", e);
+		}
+	}
+
+	private String getUsersPermissionsReportQuery(Integer departmentId, String requestedForUserId, String userIds) {
+		StringBuilder sql = new StringBuilder(800);
+		
+		sql.append("SELECT    PERMISSIONS.PermissionID , PermissionArName ,  "); 
+		sql.append("GROUPS.GROUPARNAME , USERS.UserArname ,  PERMISSIONS.MODULE_ID FROM GROUP_PERMISSIONS ");
+		sql.append("INNER JOIN PERMISSIONS ON ( PERMISSIONS.PermissionID = GROUP_PERMISSIONS.PERMISSION_ID) ");
+		sql.append(" INNER JOIN GROUPS ON (GROUPS.GROUP_ID = GROUP_PERMISSIONS.GROUP_ID ) ");
+		sql.append("INNER JOIN USERS_GROUPS ON (USERS_GROUPS.GROUP_ID = GROUPS.GROUP_ID) ");
+		sql.append("INNER JOIN USERS ON ( USERS.USER_ID = USERS_GROUPS.USER_ID)  ");
+		List<String> conditions = new ArrayList<String>();
+		if (userIds != null && !userIds.equalsIgnoreCase("")){ 
+			conditions.add("USERS.USER_ID IN ( " + userIds + " ) ");
+			}
+//		if (departmentId != null){ conditions.add("DEPT.DEPT_ID = " + departmentId + " ");}
+//		if (requestedForUserId != null){
+//			Pattern pattern = Pattern.compile("\\d+");
+//			if (pattern.matcher(requestedForUserId).matches()) {
+//				conditions.add("USERS.USER_ID = " + requestedForUserId + " ");
+//			} else {
+//				conditions.add("USERS.UsernameLDAP = '" + requestedForUserId + "' ");
+//			}
+//		}	
+		
+		if (conditions.size() > 0) {
+			sql.append("WHERE ");
+			for (int i = 0; i < conditions.size(); i++) {
+				sql.append(conditions.get(i) + "\n");
+				if (i != conditions.size() - 1) {
+					sql.append("AND ");
+				}
+			}
+		}
+		
+		sql.append(" ORDER BY USERS.UserArname , PERMISSIONS.MODULE_ID ");		
+		return sql.toString();
+	}
 }

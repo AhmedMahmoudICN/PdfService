@@ -304,7 +304,26 @@ public class PdfController {
 			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
-
+	@PostMapping(path = "/generateUsersPermissionsReport", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateUsersPermissionsReport(
+			@RequestParam(required = false) Integer departmentId,
+			@RequestParam(required = false) String departmentDisplayName,
+			@RequestParam(required = false) String requestingUserName,
+			@RequestParam(required = false) String requestingUserDisplayName,
+			@RequestParam(required = false) String requestedForUserId,
+			@RequestParam(required = false) String requestedForDisplayName,
+			@RequestParam(required = false) String userIds){		
+		try {
+			
+			Map<String,Object> params = getReportParameters("", null, null, requestingUserDisplayName, "","");
+			byte[] result = service.generateUsersPermissionsReport(params, departmentId, requestedForUserId, userIds);
+			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+		} catch (Exception e) {
+			logger.error("Error generating users permisssions report", e);
+			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+	}
+	
 	private Map<String, Object> getReportParameters(
 			String department, 
 			Date fromDate, 

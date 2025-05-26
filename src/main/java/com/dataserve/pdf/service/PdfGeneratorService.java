@@ -28,6 +28,7 @@ import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.export.Exporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import com.dataserve.pdf.dto.UsersPermissionsReportDto;
 
 @Service
 public class PdfGeneratorService {
@@ -39,6 +40,7 @@ public class PdfGeneratorService {
 	private static final String STORAGE_REPORT_NAME_excel = "reports/StorageAuditReport-excel.jasper";
 	private static final String BARCODE_REPORT_NAME = "barcode.jasper";
 	private static final String MULTI_BARCODES_REPORT_NAME = "barcodeS.jasper";
+	private static final String USERS_PERMISSIONS_REPORT_NAME = "reports/UsersPermissionsReport.jasper";
 	
 	public byte[] generateBarcode(String serial) throws Exception {
 		try (InputStream report = getClass().getClassLoader().getResourceAsStream(BARCODE_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
@@ -303,6 +305,22 @@ public class PdfGeneratorService {
 			throw new Exception("Error generating data for barcodes", e);
 		}
 	}
+
+	public byte[] generateUsersPermissionsReport(
+			Map<String, Object> parameters, 
+			Integer departmentId, 
+			String requestedForUserId,
+			String userIds) throws Exception {
+		JRBeanCollectionDataSource beanColDataSource = null;
+		try (ReportsDAO dao = new ReportsDAO(); InputStream report = getClass().getClassLoader().getResourceAsStream(USERS_PERMISSIONS_REPORT_NAME)) {
+			List<UsersPermissionsReportDto> data = dao.fetchUsersPermissionsData(departmentId, requestedForUserId, userIds);
+			beanColDataSource = new JRBeanCollectionDataSource(data);
+			JasperPrint print = JasperFillManager.fillReport(report, parameters, beanColDataSource);
+			return export(print);
+		} catch (Throwable e) {
+			throw new Exception("Error generating data for user permissions Report", e);
+		}
+	}
 	
 	public String getArchiveCenterCode() throws Exception{
 		try {
@@ -313,4 +331,5 @@ public class PdfGeneratorService {
 		}
 	}
 
+	
 }
