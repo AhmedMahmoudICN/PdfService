@@ -354,12 +354,16 @@ public class ReportsDAO extends AbstractDAO {
 			stmt = con.prepareStatement(sql.toString());
 			rs = stmt.executeQuery();
 			List<UsersPermissionsReportDto> result = new ArrayList<UsersPermissionsReportDto>();
-			while (rs.next()) {				
-				UsersPermissionsReportDto bean = new UsersPermissionsReportDto();
-				bean.setPermisssionName(rs.getString("PermissionArName"));
-				bean.setUserName(rs.getString("UserArname"));
-
-				result.add(bean);
+			while (rs.next()) {
+				if( ! ckeckPermissionExist(result, rs.getInt("PermissionID"), rs.getInt("USER_ID")) ) {
+					UsersPermissionsReportDto bean = new UsersPermissionsReportDto();
+					bean.setPermisssionName(rs.getString("PermissionArName"));
+					bean.setUserName(rs.getString("UserArname"));
+					bean.setPermisssionId(rs.getInt("PermissionID"));
+					bean.setUserId(rs.getInt("USER_ID"));
+					result.add(bean);
+				}
+				
 			}
 			return result;
 		} catch (Exception e) {
@@ -371,7 +375,7 @@ public class ReportsDAO extends AbstractDAO {
 		StringBuilder sql = new StringBuilder(800);
 		
 		sql.append("SELECT    PERMISSIONS.PermissionID , PermissionArName ,  "); 
-		sql.append("GROUPS.GROUPARNAME , USERS.UserArname ,  PERMISSIONS.MODULE_ID FROM GROUP_PERMISSIONS ");
+		sql.append("GROUPS.GROUPARNAME , USERS.UserArname , USERS.USER_ID , PERMISSIONS.MODULE_ID FROM GROUP_PERMISSIONS ");
 		sql.append("INNER JOIN PERMISSIONS ON ( PERMISSIONS.PermissionID = GROUP_PERMISSIONS.PERMISSION_ID) ");
 		sql.append(" INNER JOIN GROUPS ON (GROUPS.GROUP_ID = GROUP_PERMISSIONS.GROUP_ID ) ");
 		sql.append("INNER JOIN USERS_GROUPS ON (USERS_GROUPS.GROUP_ID = GROUPS.GROUP_ID) ");
@@ -402,5 +406,16 @@ public class ReportsDAO extends AbstractDAO {
 		
 		sql.append(" ORDER BY USERS.UserArname , PERMISSIONS.MODULE_ID ");		
 		return sql.toString();
+	}
+	
+	private boolean ckeckPermissionExist(List<UsersPermissionsReportDto> permissions , int permissionId, int userId ) {
+		boolean exists = false;
+		for (UsersPermissionsReportDto p : permissions) {
+		    if (p.getPermisssionId() == permissionId && p.getUserId() == userId) { 
+		        exists = true;
+		        break;
+		    }
+		}
+		return exists;
 	}
 }
