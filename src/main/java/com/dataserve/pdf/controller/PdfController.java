@@ -43,39 +43,77 @@ public class PdfController {
 	
 	private Logger logger = LoggerFactory.getLogger(PdfController.class);
 	
-	@PostMapping(path = "/generateBarcode", produces = MediaType.APPLICATION_PDF_VALUE)
-	public ResponseEntity<byte[]> generateBarcode(@RequestParam(required = false) String serial) {
-		if (serial == null || serial.trim().equals("")) {
-			logger.error("Invalid parameter " + serial);
-			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.BAD_REQUEST);
-		}
+	// @PostMapping(path = "/generateBarcode", produces = MediaType.APPLICATION_PDF_VALUE)
+	// public ResponseEntity<byte[]> generateBarcode(@RequestParam(required = false) String serial) {
+	// 	if (serial == null || serial.trim().equals("")) {
+	// 		logger.error("Invalid parameter " + serial);
+	// 		return new ResponseEntity<byte[]>((byte[])null, HttpStatus.BAD_REQUEST);
+	// 	}
 		
+	// 	try {
+	// 		byte[] result = service.generateBarcode(serial);
+	// 		return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+	// 	} catch (Exception e) {
+	// 		logger.error("Error generating barcode from provided input", e);
+	// 		return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+	// 	}
+	// }
+
+	@PostMapping(path = "/generateBarcode", produces = MediaType.APPLICATION_PDF_VALUE)
+	public ResponseEntity<byte[]> generateBarcode(
+			@RequestParam(required = false) String serial,
+			@RequestParam(required = false) String ummAlQuraDate,
+			@RequestParam(required = false) String gregorianDate,
+			@RequestParam(required = false) String classArName) {
+
+		if (serial == null || serial.trim().isEmpty()) {
+			logger.error("Invalid parameter serial=" + serial);
+			return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
+		}
+
 		try {
-			byte[] result = service.generateBarcode(serial);
-			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+			logger.info("Generating barcode with params: serial={}, UmmAlQura={}, Gregorian={}, ClassArName={}",
+					serial, ummAlQuraDate, gregorianDate, classArName);
+
+			byte[] result = service.generateBarcode(serial, ummAlQuraDate, gregorianDate, classArName);
+
+			return ResponseEntity
+					.ok()
+					.contentType(MediaType.APPLICATION_PDF)
+					.body(result);
+
 		} catch (Exception e) {
-			logger.error("Error generating barcode from provided input", e);
-			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+			logger.error("Error generating barcode PDF", e);
+			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
+
 	
 	@PostMapping(path = "/generateBarcodes", produces = MediaType.APPLICATION_PDF_VALUE)
-	public ResponseEntity<byte[]> generateBarcodes(@RequestParam(required = false) String serials) {
-		if (serials == null || serials.trim().equals("")) {
-			logger.error("Invalid serials " + serials);
-			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.BAD_REQUEST);
+	public ResponseEntity<byte[]> generateBarcodes(
+			@RequestParam(required = false) String serials,
+			@RequestParam(required = false) String ummAlQuraDate,
+			@RequestParam(required = false) String gregorianDate) {
+
+		if (serials == null || serials.trim().isEmpty()) {
+			logger.error("Invalid serials parameter: " + serials);
+			return new ResponseEntity<>(null, HttpStatus.BAD_REQUEST);
 		}
-		
+
 		try {
 			Gson gson = new Gson();
 			String[] serialsArray = gson.fromJson(serials, String[].class);
-			byte[] result = service.generateBarcodes(serialsArray);
-			return new ResponseEntity<byte[]>(result, HttpStatus.OK);
+
+			byte[] result = service.generateBarcodes(serialsArray, ummAlQuraDate, gregorianDate);
+
+			return new ResponseEntity<>(result, HttpStatus.OK);
+
 		} catch (Exception e) {
 			logger.error("Error generating barcode from provided input", e);
-			return new ResponseEntity<byte[]>((byte[])null, HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>(null, HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
+
 	
 	@PostMapping(path = "/generateDepartmentsReport", produces = MediaType.APPLICATION_PDF_VALUE)
 	public ResponseEntity<byte[]> generateDepartmentsReport(

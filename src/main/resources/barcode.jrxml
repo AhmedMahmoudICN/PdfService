@@ -1,33 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.6.final using JasperReports Library version 6.20.6-5c96b6aa8a39ac1dc6b6bea4b81168e16dd39231  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Barcode" pageWidth="184" pageHeight="110" columnWidth="184" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="66aa8fed-8baf-45db-ab10-a99e4d081ad2">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="TestDataAdapter.jrdax"/>
+<!-- Created with Jaspersoft Studio version 6.11.0.final using JasperReports Library version 6.11.0-0c4056ccaa4d25a5a8c45672d2f764ea3498bebb  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Barcode" pageWidth="400" pageHeight="200" columnWidth="400" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="66aa8fed-8baf-45db-ab10-a99e4d081ad2">
 	<parameter name="serial" class="java.lang.String"/>
-	<queryString>
-		<![CDATA[]]>
-	</queryString>
-	<variable name="value" class="java.lang.String">
-		<variableExpression><![CDATA[$P{serial}]]></variableExpression>
-	</variable>
-	<background>
-		<band splitType="Stretch"/>
-	</background>
+	<parameter name="classArName" class="java.lang.String"/>
+	<parameter name="ummAlQuraDate" class="java.lang.String"/>
+	<parameter name="gregorianDate" class="java.lang.String"/>
 	<detail>
-		<band height="110">
-			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+		<band height="200">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<textField>
+				<reportElement x="0" y="10" width="400" height="25" uuid="a36fff7d-5e0a-4852-9b12-daa1d3cb26cc"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="14" isBold="true" pdfFontName="DejaVuSans.ttf" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{classArName}]]></textFieldExpression>
+			</textField>
 			<componentElement>
-				<reportElement x="8" y="0" width="165" height="80" uuid="246495d1-aacd-4c0a-badb-be1d8b051a7f"/>
+				<reportElement x="130" y="45" width="140" height="140" uuid="7e03ff49-1dd1-454e-a177-75dbdc63a29a"/>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<jr:codeExpression><![CDATA[$P{serial}]]></jr:codeExpression>
 				</jr:QRCode>
 			</componentElement>
-			<textField textAdjust="StretchHeight">
-				<reportElement positionType="FixRelativeToBottom" x="8" y="80" width="164" height="20" uuid="76796e49-d784-4ef3-b23b-80dd2d2c0231"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="DejaVu Sans"/>
+			<textField>
+				<reportElement x="15" y="175" width="180" height="20" uuid="2eddd3da-27b2-4824-ae01-8ff8bc8a66d1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" pdfFontName="DejaVuSans.ttf" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{serial}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{gregorianDate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="205" y="175" width="180" height="20" uuid="34fc2faa-633a-4b2f-8f77-8f8ab921a28c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="DejaVu Sans" size="10" pdfFontName="DejaVuSans.ttf" pdfEncoding="Identity-H" isPdfEmbedded="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{ummAlQuraDate}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

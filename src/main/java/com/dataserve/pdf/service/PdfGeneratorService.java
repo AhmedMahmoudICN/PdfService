@@ -42,16 +42,40 @@ public class PdfGeneratorService {
 	private static final String MULTI_BARCODES_REPORT_NAME = "barcodeS.jasper";
 	private static final String USERS_PERMISSIONS_REPORT_NAME = "reports/UsersPermissionsReport.jasper";
 	
-	public byte[] generateBarcode(String serial) throws Exception {
-		try (InputStream report = getClass().getClassLoader().getResourceAsStream(BARCODE_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-			Map<String, Object> parameters = new HashMap<String, Object>();
-			parameters.put("serial", serial);
-			JasperPrint print = JasperFillManager.fillReport(report, parameters, new JREmptyDataSource());
-			return export(print);
-		} catch (Throwable e) {
-			throw new Exception("Error generating data for barcodes", e);
-		}
-	}
+	// public byte[] generateBarcode(String serial) throws Exception {
+	// 	try (InputStream report = getClass().getClassLoader().getResourceAsStream(BARCODE_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+	// 		Map<String, Object> parameters = new HashMap<String, Object>();
+	// 		parameters.put("serial", serial);
+	// 		JasperPrint print = JasperFillManager.fillReport(report, parameters, new JREmptyDataSource());
+	// 		return export(print);
+	// 	} catch (Throwable e) {
+	// 		throw new Exception("Error generating data for barcodes", e);
+	// 	}
+	// }
+
+	public byte[] generateBarcode(String serial, String ummAlQuraDate, String gregorianDate, String classArName) throws Exception {
+    try (
+        InputStream report = getClass().getClassLoader().getResourceAsStream(BARCODE_REPORT_NAME);
+        ByteArrayOutputStream out = new ByteArrayOutputStream()
+    ) {
+        if (report == null) {
+            throw new Exception("Barcode report file not found: " + BARCODE_REPORT_NAME);
+        }
+
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("serial", serial);
+        parameters.put("ummAlQuraDate", ummAlQuraDate);
+        parameters.put("gregorianDate", gregorianDate);
+        parameters.put("classArName", classArName);
+
+        JasperPrint print = JasperFillManager.fillReport(report, parameters, new JREmptyDataSource());
+        return export(print);
+
+    } catch (Throwable e) {
+        throw new Exception("Error generating data for barcodes", e);
+    }
+}
+
 	
 	public byte[] generateDepartmentReport(
 			Map<String, Object> parameters, 
@@ -291,20 +315,53 @@ public class PdfGeneratorService {
 		return out.toByteArray();
 	}
 
-	public byte[] generateBarcodes(String[] serials) throws Exception {
-		try (InputStream report = getClass().getClassLoader().getResourceAsStream(MULTI_BARCODES_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
-			Map<String, Object> parameters = new HashMap<String, Object>();
+	// public byte[] generateBarcodes(String[] serials) throws Exception {
+	// 	try (InputStream report = getClass().getClassLoader().getResourceAsStream(MULTI_BARCODES_REPORT_NAME); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+	// 		Map<String, Object> parameters = new HashMap<String, Object>();
+	// 		List<BarcodeDto> serialsList = new ArrayList<>();
+	// 		for (String s : serials) {
+	// 			serialsList.add(new BarcodeDto(s.substring(0, 3) + "-" + s.substring(3)));
+	// 		}
+	// 		JRBeanCollectionDataSource data = new JRBeanCollectionDataSource(serialsList);
+	// 		JasperPrint print = JasperFillManager.fillReport(report, parameters, data);
+	// 		return export(print);
+	// 	} catch (Throwable e) {
+	// 		throw new Exception("Error generating data for barcodes", e);
+	// 	}
+	// }
+
+	public byte[] generateBarcodes(String[] serials, String ummAlQuraDate, String gregorianDate) throws Exception {
+		try (InputStream report = getClass().getClassLoader().getResourceAsStream(MULTI_BARCODES_REPORT_NAME);
+			ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+
+			if (report == null) {
+				throw new Exception("Barcode report not found: " + MULTI_BARCODES_REPORT_NAME);
+			}
+
+			Map<String, Object> parameters = new HashMap<>();
+
+			if (ummAlQuraDate != null && !ummAlQuraDate.trim().isEmpty()) {
+				parameters.put("ummAlQuraDate", ummAlQuraDate);
+			}
+			if (gregorianDate != null && !gregorianDate.trim().isEmpty()) {
+				parameters.put("gregorianDate", gregorianDate);
+			}
+
 			List<BarcodeDto> serialsList = new ArrayList<>();
 			for (String s : serials) {
 				serialsList.add(new BarcodeDto(s.substring(0, 3) + "-" + s.substring(3)));
 			}
-			JRBeanCollectionDataSource data = new JRBeanCollectionDataSource(serialsList);
-			JasperPrint print = JasperFillManager.fillReport(report, parameters, data);
+
+			JRBeanCollectionDataSource dataSource = new JRBeanCollectionDataSource(serialsList);
+
+			JasperPrint print = JasperFillManager.fillReport(report, parameters, dataSource);
 			return export(print);
+
 		} catch (Throwable e) {
-			throw new Exception("Error generating data for barcodes", e);
+			throw new Exception("Error generating barcode report", e);
 		}
 	}
+
 
 	public byte[] generateUsersPermissionsReport(
 			Map<String, Object> parameters, 
